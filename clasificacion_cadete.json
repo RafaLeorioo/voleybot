@@ -15,6 +15,20 @@
     },
     {
         "posicion": "2",
+        "equipo": "CV SANT JOAN",
+        "pj": "9",
+        "pg3": "5",
+        "pg2": "3",
+        "pp1": "0",
+        "pp0": "1",
+        "sf": "24",
+        "sc": "10",
+        "pf": "746",
+        "pc": "630",
+        "ptos": "21"
+    },
+    {
+        "posicion": "3",
         "equipo": "CATRAL IND. CARNÍCAS HALA SL",
         "pj": "8",
         "pg3": "7",
@@ -26,20 +40,6 @@
         "pf": "584",
         "pc": "460",
         "ptos": "21"
-    },
-    {
-        "posicion": "3",
-        "equipo": "CV SANT JOAN",
-        "pj": "8",
-        "pg3": "5",
-        "pg2": "2",
-        "pp1": "0",
-        "pp0": "1",
-        "sf": "21",
-        "sc": "8",
-        "pf": "635",
-        "pc": "527",
-        "ptos": "19"
     },
     {
         "posicion": "4",
@@ -58,16 +58,16 @@
     {
         "posicion": "5",
         "equipo": "CV ALICANTE 2000 BLANCO",
-        "pj": "8",
+        "pj": "9",
         "pg3": "3",
         "pg2": "2",
-        "pp1": "2",
+        "pp1": "3",
         "pp0": "1",
-        "sf": "19",
-        "sc": "15",
-        "pf": "754",
-        "pc": "705",
-        "ptos": "15"
+        "sf": "21",
+        "sc": "18",
+        "pf": "857",
+        "pc": "816",
+        "ptos": "16"
     },
     {
         "posicion": "6",
