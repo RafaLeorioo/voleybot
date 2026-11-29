@@ -85,6 +85,20 @@
     },
     {
         "posicion": "7",
+        "equipo": "BOLLO NATURAL FRUIT CVRDG",
+        "pj": "9",
+        "pg3": "2",
+        "pg2": "1",
+        "pp1": "1",
+        "pp0": "5",
+        "sf": "12",
+        "sc": "21",
+        "pf": "660",
+        "pc": "736",
+        "ptos": "9"
+    },
+    {
+        "posicion": "8",
         "equipo": "CV ELCHE - B",
         "pj": "8",
         "pg3": "2",
@@ -98,7 +112,7 @@
         "ptos": "8"
     },
     {
-        "posicion": "8",
+        "posicion": "9",
         "equipo": "CV OLIVA",
         "pj": "7",
         "pg3": "2",
@@ -109,20 +123,6 @@
         "sc": "15",
         "pf": "510",
         "pc": "559",
-        "ptos": "7"
-    },
-    {
-        "posicion": "9",
-        "equipo": "BOLLO NATURAL FRUIT CVRDG",
-        "pj": "8",
-        "pg3": "2",
-        "pg2": "0",
-        "pp1": "1",
-        "pp0": "5",
-        "sf": "9",
-        "sc": "19",
-        "pf": "559",
-        "pc": "644",
         "ptos": "7"
     },
     {
@@ -142,15 +142,15 @@
     {
         "posicion": "11",
         "equipo": "CVP OLÍMPICO SANT JOAN",
-        "pj": "6",
+        "pj": "7",
         "pg3": "0",
         "pg2": "1",
-        "pp1": "1",
+        "pp1": "2",
         "pp0": "4",
-        "sf": "6",
-        "sc": "17",
-        "pf": "395",
-        "pc": "540",
-        "ptos": "3"
+        "sf": "8",
+        "sc": "20",
+        "pf": "487",
+        "pc": "641",
+        "ptos": "4"
     }
 ]
