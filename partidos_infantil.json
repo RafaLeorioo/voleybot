@@ -46,10 +46,10 @@
         "local": "CD JESUITAS SERRA GROSSA BLANCO",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB. P. ARRUPE (ALICANTE) PISTA 1",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "3-1",
+        "parciales": "25-11/25-18/10-25/25-20",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 8",

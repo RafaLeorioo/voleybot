@@ -1,6 +1,20 @@
 [
     {
         "posicion": "1",
+        "equipo": "CV SAN VICENTE",
+        "pj": "5",
+        "pg3": "5",
+        "pg2": "0",
+        "pp1": "0",
+        "pp0": "0",
+        "sf": "15",
+        "sc": "1",
+        "pf": "391",
+        "pc": "263",
+        "ptos": "15"
+    },
+    {
+        "posicion": "2",
         "equipo": "CV JESUITAS SERRA GROSSA AZUL",
         "pj": "5",
         "pg3": "5",
@@ -12,20 +26,6 @@
         "pf": "394",
         "pc": "270",
         "ptos": "15"
-    },
-    {
-        "posicion": "2",
-        "equipo": "CV SAN VICENTE",
-        "pj": "4",
-        "pg3": "4",
-        "pg2": "0",
-        "pp1": "0",
-        "pp0": "0",
-        "sf": "12",
-        "sc": "1",
-        "pf": "316",
-        "pc": "211",
-        "ptos": "12"
     },
     {
         "posicion": "3",
@@ -57,20 +57,34 @@
     },
     {
         "posicion": "5",
-        "equipo": "CV VILLENA SUPER JUMP",
-        "pj": "3",
+        "equipo": "CD JESUITAS SERRA GROSSA BLANCO",
+        "pj": "6",
         "pg3": "2",
         "pg2": "0",
-        "pp1": "0",
-        "pp0": "1",
-        "sf": "6",
-        "sc": "4",
-        "pf": "232",
-        "pc": "210",
-        "ptos": "6"
+        "pp1": "1",
+        "pp0": "3",
+        "sf": "9",
+        "sc": "14",
+        "pf": "439",
+        "pc": "505",
+        "ptos": "7"
     },
     {
         "posicion": "6",
+        "equipo": "CV VILLENA SUPER JUMP",
+        "pj": "4",
+        "pg3": "2",
+        "pg2": "0",
+        "pp1": "0",
+        "pp0": "2",
+        "sf": "6",
+        "sc": "7",
+        "pf": "284",
+        "pc": "285",
+        "ptos": "6"
+    },
+    {
+        "posicion": "7",
         "equipo": "CD SALESIANOS ALICANTE",
         "pj": "4",
         "pg3": "1",
@@ -84,21 +98,21 @@
         "ptos": "5"
     },
     {
-        "posicion": "7",
-        "equipo": "CD JESUITAS SERRA GROSSA BLANCO",
-        "pj": "5",
-        "pg3": "1",
+        "posicion": "8",
+        "equipo": "CD BIARENSE",
+        "pj": "4",
+        "pg3": "0",
         "pg2": "0",
-        "pp1": "1",
-        "pp0": "3",
-        "sf": "6",
-        "sc": "13",
-        "pf": "354",
-        "pc": "431",
-        "ptos": "4"
+        "pp1": "0",
+        "pp0": "4",
+        "sf": "1",
+        "sc": "12",
+        "pf": "217",
+        "pc": "311",
+        "ptos": "0"
     },
     {
-        "posicion": "8",
+        "posicion": "9",
         "equipo": "CV VILLENA LILLO ARTESANO",
         "pj": "5",
         "pg3": "0",
@@ -109,20 +123,6 @@
         "sc": "15",
         "pf": "247",
         "pc": "400",
-        "ptos": "0"
-    },
-    {
-        "posicion": "9",
-        "equipo": "CD BIARENSE",
-        "pj": "3",
-        "pg3": "0",
-        "pg2": "0",
-        "pp1": "0",
-        "pp0": "3",
-        "sf": "0",
-        "sc": "9",
-        "pf": "143",
-        "pc": "226",
         "ptos": "0"
     },
     {
