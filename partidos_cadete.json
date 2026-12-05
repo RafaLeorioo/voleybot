@@ -124,10 +124,10 @@
         "local": "CD BIARENSE",
         "visitante": "CARMELITAS VOLEY ELCHE",
         "ubicacion": "PAB.MUN. BIAR",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "1-3",
+        "parciales": "15-25/14-25/25-21/11-25",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 11",
