@@ -111,10 +111,10 @@
         "local": "JMAS FABRAQUER",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB. LA ERMITA (EL CAMPELLO)",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "3-1",
+        "parciales": "25-15/25-20/23-25/25-23",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 11",
