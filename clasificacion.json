@@ -16,15 +16,15 @@
     {
         "posicion": "2",
         "equipo": "GRUPO NEXUS GUARDAMAR",
-        "pj": "8",
+        "pj": "9",
         "pg3": "7",
         "pg2": "1",
         "pp1": "0",
-        "pp0": "0",
-        "sf": "24",
-        "sc": "3",
-        "pf": "658",
-        "pc": "476",
+        "pp0": "1",
+        "sf": "25",
+        "sc": "6",
+        "pf": "743",
+        "pc": "570",
         "ptos": "23"
     },
     {
@@ -57,6 +57,20 @@
     },
     {
         "posicion": "5",
+        "equipo": "VOLEIBOL VINALOPÓ AZUL",
+        "pj": "6",
+        "pg3": "4",
+        "pg2": "0",
+        "pp1": "1",
+        "pp0": "1",
+        "sf": "15",
+        "sc": "8",
+        "pf": "521",
+        "pc": "447",
+        "ptos": "13"
+    },
+    {
+        "posicion": "6",
         "equipo": "POLANENS SANTA POLA",
         "pj": "6",
         "pg3": "4",
@@ -70,7 +84,7 @@
         "ptos": "12"
     },
     {
-        "posicion": "6",
+        "posicion": "7",
         "equipo": "C. SUNRISE TORREVIEJA",
         "pj": "8",
         "pg3": "3",
@@ -84,7 +98,7 @@
         "ptos": "12"
     },
     {
-        "posicion": "7",
+        "posicion": "8",
         "equipo": "CV CREVILLENT",
         "pj": "8",
         "pg3": "4",
@@ -98,21 +112,21 @@
         "ptos": "12"
     },
     {
-        "posicion": "8",
-        "equipo": "VOLEIBOL VINALOPÓ AZUL",
-        "pj": "5",
+        "posicion": "9",
+        "equipo": "CV ELCHE",
+        "pj": "8",
         "pg3": "3",
         "pg2": "0",
         "pp1": "1",
-        "pp0": "1",
-        "sf": "12",
-        "sc": "7",
-        "pf": "427",
-        "pc": "362",
+        "pp0": "4",
+        "sf": "13",
+        "sc": "16",
+        "pf": "625",
+        "pc": "608",
         "ptos": "10"
     },
     {
-        "posicion": "9",
+        "posicion": "10",
         "equipo": "CV SAN VICENTE ESPARTANOS",
         "pj": "6",
         "pg3": "2",
@@ -124,20 +138,6 @@
         "pf": "474",
         "pc": "475",
         "ptos": "8"
-    },
-    {
-        "posicion": "10",
-        "equipo": "CV ELCHE",
-        "pj": "7",
-        "pg3": "2",
-        "pg2": "0",
-        "pp1": "1",
-        "pp0": "4",
-        "sf": "10",
-        "sc": "16",
-        "pf": "550",
-        "pc": "581",
-        "ptos": "7"
     },
     {
         "posicion": "11",
@@ -170,15 +170,15 @@
     {
         "posicion": "13",
         "equipo": "CV LUCENTUM - B",
-        "pj": "7",
+        "pj": "8",
         "pg3": "0",
         "pg2": "0",
         "pp1": "0",
-        "pp0": "7",
+        "pp0": "8",
         "sf": "0",
-        "sc": "21",
-        "pf": "217",
-        "pc": "525",
+        "sc": "24",
+        "pf": "244",
+        "pc": "600",
         "ptos": "0"
     }
 ]
