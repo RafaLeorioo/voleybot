@@ -72,10 +72,10 @@
         "local": "CD BIARENSE",
         "visitante": "CVP OLÍMPICO SANT JOAN",
         "ubicacion": "PAB.MUN. BIAR",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "1-3",
+        "parciales": "24-26/10-25/25-20/21-25",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 7",
