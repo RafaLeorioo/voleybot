@@ -10,7 +10,20 @@ let vistaActual = 'partidos'; // 'partidos', 'clasificacion' o 'metricas'
 window.addEventListener('DOMContentLoaded', () => {
     cargarProximosPartidosGlobales();
     inicializarMenuCircular();
+    document.querySelectorAll('.category-card').forEach(hacerAccesible);
 });
+
+// Hace que un elemento clicable se pueda usar también con teclado (Tab + Enter/Espacio)
+function hacerAccesible(el) {
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+        }
+    });
+}
 
 function parsearFecha(strFecha) {
     if (!strFecha || !strFecha.includes('/')) return null;
@@ -200,7 +213,7 @@ async function cargarProximosPartidosGlobales() {
             if (proximoPartido) {
                 const esCasa = proximoPartido.condicion === 'Casa';
                 const rival = esCasa ? proximoPartido.visitante : proximoPartido.local;
-                const iconoCond = esCasa ? '🏠' : '🚗';
+                const iconoCond = esCasa ? '<i class="fa-solid fa-house"></i>' : '<i class="fa-solid fa-car"></i>';
 
                 let claseColorCard = '';
                 if (eq.tipo === 'femenino') claseColorCard = 'femenino';
@@ -215,11 +228,12 @@ async function cargarProximosPartidosGlobales() {
                         <span class="gp-team-name">${eq.nombre}</span>
                         <span class="gp-matchup">${iconoCond} vs ${rival}</span>
                     </div>
-                    <div class="gp-meta" style="text-align:right;">
-                        <span style="font-weight:700; color:#93c5fd; display:block;">${proximoPartido.fecha}</span>
-                        <span style="font-size:0.75rem; color:var(--text-muted);">⏰ ${proximoPartido.hora || 'Por definir'}</span>
+                    <div class="gp-meta">
+                        <span class="gp-date">${proximoPartido.fecha}</span>
+                        <span class="gp-time"><i class="fa-regular fa-clock"></i> ${proximoPartido.hora || 'Por definir'}</span>
                     </div>
                 `;
+                hacerAccesible(cardMini);
                 contenedorPreviews.appendChild(cardMini);
             }
         } catch (e) {
@@ -335,13 +349,13 @@ async function cargarPartidos(archivoJson) {
                 card.className = `card descanso-card ${claseCat}`;
                 card.innerHTML = `
                     <span class="jornada-badge">JORNADA ${i}</span>
-                    <div class="descanso-title">☕ DESCANSO</div>
+                    <div class="descanso-title"><i class="fa-solid fa-mug-hot"></i> DESCANSO</div>
                     <p style="font-size: 0.82rem; color: var(--text-muted);">Sin encuentro programado.</p>
                 `;
             } else {
                 const estadoClass = `status-${p.estado.toLowerCase().trim()}`;
                 const esCasa = p.condicion === 'Casa';
-                const iconoCondicion = esCasa ? '🏠 Casa' : '🚗 Fuera';
+                const iconoCondicion = esCasa ? '<i class="fa-solid fa-house"></i> Casa' : '<i class="fa-solid fa-car"></i> Fuera';
                 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.ubicacion)}`;
 
                 let resLoc = '-';
@@ -357,7 +371,7 @@ async function cargarPartidos(archivoJson) {
                     const sets = p.parciales.split('/').map(s => s.trim()).filter(Boolean).join('  •  ');
                     parcialesHTML = `
                         <div class="parciales-container">
-                            <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">📊 Parciales por Set</span>
+                            <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;"><i class="fa-solid fa-chart-simple"></i> Parciales por Set</span>
                             <span class="sets-text" style="color: ${colorHex}">${sets}</span>
                         </div>
                     `;
@@ -384,19 +398,19 @@ async function cargarPartidos(archivoJson) {
                     ${parcialesHTML}
                     <div class="details">
                         <div class="details-row">
-                            <div class="detail-item">📅 <span>${p.fecha}</span></div>
-                            <div class="detail-item">⏰ <span>${p.hora || 'Por definir'}</span></div>
+                            <div class="detail-item"><i class="fa-regular fa-calendar"></i> <span>${p.fecha}</span></div>
+                            <div class="detail-item"><i class="fa-regular fa-clock"></i> <span>${p.hora || 'Por definir'}</span></div>
                             <div class="detail-item"><span>${iconoCondicion}</span></div>
                         </div>
                         <div class="location-box" style="background: ${colorHex}10; border: 1px solid ${colorHex}30; color: ${colorHex}; margin-bottom: 4px;">
-                            <span style="font-size:0.78rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">🏟️ <strong style="color: ${colorHex}">Ubicación:</strong> ${p.ubicacion}</span>
+                            <span style="font-size:0.78rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><i class="fa-solid fa-location-dot" style="color: ${colorHex}"></i> <strong style="color: ${colorHex}">Ubicación:</strong> ${p.ubicacion}</span>
                         </div>
                         <div class="actions-row">
                             <button class="calendar-btn" title="Añadir a Google Calendar" style="color: ${colorHex}; border-color: ${colorHex}40;">
-                                📅 <span style="font-size: 0.8rem;">Añadir al Calendario</span>
+                                <i class="fa-regular fa-calendar-plus"></i> <span style="font-size: 0.8rem;">Añadir al Calendario</span>
                             </button>
                             <a href="${mapsUrl}" target="_blank" class="calendar-btn maps-btn" style="background: ${colorHex}; color: #fff; border-color: ${colorHex}; justify-content: center; text-decoration: none;">
-                                📍 <span style="font-size: 0.8rem;">Maps</span>
+                                <i class="fa-solid fa-map-location-dot"></i> <span style="font-size: 0.8rem;">Maps</span>
                             </a>
                         </div>
                     </div>

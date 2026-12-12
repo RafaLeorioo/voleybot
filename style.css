@@ -21,6 +21,11 @@
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(900px 500px at 50% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(600px 400px at 100% 100%, rgba(139, 92, 246, 0.09), transparent 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
     color: var(--text-main);
     min-height: 100vh;
     padding: 15px 12px 90px;
@@ -31,16 +36,16 @@ body {
 
 .header {
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 22px;
     width: 100%;
     max-width: 600px;
 }
 
 .header img {
-    width: 65px;
-    height: 65px;
+    width: 84px;
+    height: 84px;
     object-fit: contain;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     display: block;
     margin-left: auto;
     margin-right: auto;
@@ -48,9 +53,9 @@ body {
 }
 
 .header h1 {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     background: linear-gradient(135deg, #fff 0%, #a7f3d0 100%);
     -webkit-background-clip: text;
@@ -59,9 +64,20 @@ body {
 }
 
 .header p {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    margin-top: 2px;
+    display: inline-block;
+    color: #a7f3d0;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 8px;
+    padding: 4px 14px;
+    border-radius: 999px;
+}
+
+/* Sin categoría seleccionada no se muestra la etiqueta vacía */
+.header p:empty {
+    display: none;
 }
 
 /* ==========================================
@@ -246,8 +262,8 @@ body {
 .category-card {
     background: var(--card-bg);
     border: 1px solid var(--border-glow);
-    border-radius: 14px;
-    padding: 14px 10px;
+    border-radius: 18px;
+    padding: 20px 12px 16px;
     text-align: center;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -281,15 +297,15 @@ body {
 }
 
 .category-icon {
-    width: 40px;
-    height: 40px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: rgba(16, 185, 129, 0.12);
     color: #34d399;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.3rem;
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
@@ -298,7 +314,7 @@ body {
 .category-card.cadete .category-icon { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
 
 .category-card h2 {
-    font-size: 0.9rem;
+    font-size: 1.05rem;
     font-weight: 800;
     color: #fff;
     text-transform: uppercase;
@@ -306,7 +322,7 @@ body {
 
 .category-card p {
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 600;
     background: rgba(255, 255, 255, 0.04);
     padding: 2px 6px;
@@ -314,9 +330,10 @@ body {
 }
 
 .category-card .category-badge-action {
-    font-size: 0.68rem;
+    font-size: 0.8rem;
     font-weight: 700;
     color: #34d399;
+    margin-top: 2px;
 }
 .category-card.femenino .category-badge-action { color: #f472b6; }
 .category-card.infantil .category-badge-action { color: #a78bfa; }
@@ -530,7 +547,7 @@ body {
     background: rgba(255, 255, 255, 0.03);
     padding: 5px 10px;
     border-radius: 8px;
-    font-size: 0.78rem;
+    font-size: 0.84rem;
 }
 
 .actions-row {
@@ -597,7 +614,7 @@ body {
 .standings-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     text-align: center;
     white-space: nowrap;
 }
@@ -667,3 +684,149 @@ body {
 .category-card.femenino { border: 1px solid rgba(236, 72, 153, 0.4) !important; }
 .category-card.infantil { border: 1px solid rgba(139, 92, 246, 0.4) !important; }
 .category-card.cadete { border: 1px solid rgba(245, 158, 11, 0.4) !important; }
+
+/* ==========================================
+   MEJORAS DE DISEÑO
+   ========================================== */
+
+/* Títulos de sección y lista de próximos encuentros (antes estilos en línea) */
+.selector-title--spaced {
+    margin-top: 18px;
+}
+
+.previews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Tarjetas de próximos encuentros: fecha como dato principal */
+.global-preview-card {
+    padding: 14px 16px;
+    border-radius: 14px;
+    gap: 12px;
+}
+
+.gp-matchup {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
+}
+
+.gp-matchup i {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.gp-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    text-align: right;
+}
+
+.gp-date {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.gp-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Iconos Font Awesome dentro de las tarjetas de partido */
+.detail-item i,
+.calendar-btn i,
+.location-box i,
+.parciales-container i,
+.descanso-title i {
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+/* Tarjetas de partido: algo más de profundidad */
+.card {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Tabla de clasificación: filas alternas y resalte al pasar */
+.standings-table th,
+.standings-table td {
+    padding: 11px 8px;
+}
+
+.standings-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.standings-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.standings-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.standings-table td:first-child {
+    color: var(--text-main);
+}
+
+/* Accesibilidad: foco visible al navegar con teclado */
+.category-card:focus-visible,
+.global-preview-card:focus-visible,
+.calendar-btn:focus-visible,
+.nav-back-btn:focus-visible,
+.menu-main-toggle-btn:focus-visible,
+.circular-option-btn:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Pantallas anchas: más espacio y partidos en dos columnas */
+@media (min-width: 768px) {
+    .header,
+    .selector-screen {
+        max-width: 760px;
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    #partidos-container {
+        max-width: 980px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    #partidos-container > .card {
+        flex: 1 1 calc(50% - 8px);
+        min-width: 0;
+    }
+
+    #partidos-container > :not(.card) {
+        flex: 1 1 100%;
+    }
+
+    #clasificacion-container {
+        max-width: 720px;
+    }
+}
+
+/* Respeta a quien tiene desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
