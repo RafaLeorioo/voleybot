@@ -39,13 +39,11 @@ function obtenerClaseCategoria(archivo) {
     return 'categoria-senior';
 }
 
-function obtenerColorHex(tipo) {
-    switch (tipo) {
-        case 'femenino': return '#ec4899'; // Rosa Juvenil
-        case 'infantil': return '#8b5cf6'; // Morado Infantil
-        case 'cadete': return '#f59e0b';   // Amarillo Cadete
-        case 'senior': default: return '#10b981'; // Verde Senior
-    }
+// El color de cada liga se define una sola vez, en style.css (variables --liga).
+// Esta función lo lee de ahí; solo hace falta para las gráficas, que no usan CSS.
+function obtenerColorHex() {
+    const color = getComputedStyle(document.body).getPropertyValue('--liga').trim();
+    return color || '#10b981';
 }
 
 // Inicialización de eventos del Menú Circular Flotante
@@ -109,23 +107,9 @@ function seleccionarOpcionMenu(seccion) {
 }
 
 function actualizarEstadoMenuActivo() {
-    const colorHex = obtenerColorHex(categoriaActual.tipo);
-    const menuToggleBtn = document.getElementById('menuToggleBtn');
-    
-    if (menuToggleBtn) {
-        menuToggleBtn.style.backgroundColor = colorHex;
-    }
-
-    const botonesOpciones = document.querySelectorAll('.circular-option-btn');
-    botonesOpciones.forEach(btn => {
-        const seccionBtn = btn.getAttribute('data-section');
-        if (seccionBtn === vistaActual) {
-            btn.classList.add('active-section');
-            btn.style.color = colorHex;
-        } else {
-            btn.classList.remove('active-section');
-            btn.style.color = '#94a3b8';
-        }
+    // El color lo pone el CSS: el botón Menú y la sección activa usan el color de la liga
+    document.querySelectorAll('.circular-option-btn').forEach(btn => {
+        btn.classList.toggle('active-section', btn.getAttribute('data-section') === vistaActual);
     });
 }
 
@@ -254,6 +238,7 @@ function volverAlSelector() {
     document.getElementById('selector-screen').style.display = 'flex';
     document.getElementById('bottom-nav-bar').style.display = 'none';
     document.getElementById('main-subtitle').innerText = '';
+    delete document.body.dataset.liga; // la portada vuelve a los colores por defecto
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -266,6 +251,9 @@ function cargarCategoria(archivoJson, archivoClasif, subtituloTexto, urlFvbcv, t
         tipo: tipoCategoria
     };
     vistaActual = 'partidos';
+
+    // Activa el color de la liga en todo el sitio (variables --liga de style.css)
+    document.body.dataset.liga = tipoCategoria;
 
     document.getElementById('selector-screen').style.display = 'none';
     
@@ -314,7 +302,6 @@ async function cargarPartidos(archivoJson) {
     contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px;">Cargando partidos...</p>';
     
     const claseCat = obtenerClaseCategoria(archivoJson);
-    const colorHex = obtenerColorHex(categoriaActual.tipo);
 
     try {
         const respuesta = await fetch(`${archivoJson}?t=${new Date().getTime()}`);
@@ -372,7 +359,7 @@ async function cargarPartidos(archivoJson) {
                     parcialesHTML = `
                         <div class="parciales-container">
                             <span style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;"><i class="fa-solid fa-chart-simple"></i> Parciales por Set</span>
-                            <span class="sets-text" style="color: ${colorHex}">${sets}</span>
+                            <span class="sets-text">${sets}</span>
                         </div>
                     `;
                 }
@@ -382,16 +369,16 @@ async function cargarPartidos(archivoJson) {
 
                 card.innerHTML = `
                     <div class="card-header">
-                        <span class="jornada-badge" style="color: ${colorHex}">${p.jornada}</span>
+                        <span class="jornada-badge">${p.jornada}</span>
                         <span class="status-badge ${estadoClass}">${p.estado}</span>
                     </div>
                     <div class="match-info">
                         <div class="team-row">
-                            <span class="team ${esLocalBiarense ? 'highlight' : ''}" style="${esLocalBiarense ? `color: ${colorHex};` : ''}">${p.local}</span>
+                            <span class="team ${esLocalBiarense ? 'highlight' : ''}">${p.local}</span>
                             <span class="score-pill">${resLoc}</span>
                         </div>
                         <div class="team-row">
-                            <span class="team ${esVisBiarense ? 'highlight' : ''}" style="${esVisBiarense ? `color: ${colorHex};` : ''}">${p.visitante}</span>
+                            <span class="team ${esVisBiarense ? 'highlight' : ''}">${p.visitante}</span>
                             <span class="score-pill">${resVis}</span>
                         </div>
                     </div>
@@ -402,14 +389,14 @@ async function cargarPartidos(archivoJson) {
                             <div class="detail-item"><i class="fa-regular fa-clock"></i> <span>${p.hora || 'Por definir'}</span></div>
                             <div class="detail-item"><span>${iconoCondicion}</span></div>
                         </div>
-                        <div class="location-box" style="background: ${colorHex}10; border: 1px solid ${colorHex}30; color: ${colorHex}; margin-bottom: 4px;">
-                            <span style="font-size:0.78rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><i class="fa-solid fa-location-dot" style="color: ${colorHex}"></i> <strong style="color: ${colorHex}">Ubicación:</strong> ${p.ubicacion}</span>
+                        <div class="location-box">
+                            <span style="font-size:0.78rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"><i class="fa-solid fa-location-dot"></i> <strong>Ubicación:</strong> ${p.ubicacion}</span>
                         </div>
                         <div class="actions-row">
-                            <button class="calendar-btn" title="Añadir a Google Calendar" style="color: ${colorHex}; border-color: ${colorHex}40;">
+                            <button class="calendar-btn" title="Añadir a Google Calendar">
                                 <i class="fa-regular fa-calendar-plus"></i> <span style="font-size: 0.8rem;">Añadir al Calendario</span>
                             </button>
-                            <a href="${mapsUrl}" target="_blank" class="calendar-btn maps-btn" style="background: ${colorHex}; color: #fff; border-color: ${colorHex}; justify-content: center; text-decoration: none;">
+                            <a href="${mapsUrl}" target="_blank" class="calendar-btn maps-btn">
                                 <i class="fa-solid fa-map-location-dot"></i> <span style="font-size: 0.8rem;">Maps</span>
                             </a>
                         </div>
@@ -467,7 +454,6 @@ async function cargarClasificacion(archivoJson) {
     contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px;">Cargando clasificación...</p>';
     
     const claseCat = obtenerClaseCategoria(archivoJson);
-    const colorCat = obtenerColorHex(categoriaActual.tipo);
 
     try {
         const respuesta = await fetch(`${archivoJson}?t=${new Date().getTime()}`);
@@ -479,10 +465,10 @@ async function cargarClasificacion(archivoJson) {
                 <table class="standings-table ${claseCat}">
                     <thead>
                         <tr>
-                            <th style="color: ${colorCat}; background: ${colorCat}20;">POS</th>
-                            <th style="text-align: left; color: ${colorCat}; background: ${colorCat}20;">EQUIPO</th>
-                            <th style="color: ${colorCat}; background: ${colorCat}20;">PJ</th>
-                            <th style="color: ${colorCat}; background: ${colorCat}20;">PTOS</th>
+                            <th>POS</th>
+                            <th style="text-align: left;">EQUIPO</th>
+                            <th>PJ</th>
+                            <th>PTOS</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -491,9 +477,8 @@ async function cargarClasificacion(archivoJson) {
         filas.forEach(f => {
             const esBiarense = f.equipo.toUpperCase().includes('BIARENSE');
             const rowClass = esBiarense ? 'biarense-row' : '';
-            const estiloFila = esBiarense ? `style="background: ${colorCat}25; font-weight: 700; color: #fff;"` : '';
             html += `
-                <tr class="${rowClass}" ${estiloFila}>
+                <tr class="${rowClass}">
                     <td><strong>${f.posicion}</strong></td>
                     <td style="text-align: left;">${f.equipo}</td>
                     <td>${f.pj}</td>

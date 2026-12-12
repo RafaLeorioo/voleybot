@@ -10,8 +10,6 @@ async function cargarVistaMetricas() {
         if (!respuesta.ok) throw new Error("No hay datos disponibles para las métricas.");
         const equipos = await respuesta.json();
 
-        const colorHex = obtenerColorHex(categoriaActual.tipo);
-
         let indexA = equipos.findIndex(eq => eq.equipo.toUpperCase().includes('BIARENSE'));
         if (indexA === -1) indexA = 0;
         
@@ -28,7 +26,7 @@ async function cargarVistaMetricas() {
                     </div>
                     <div class="matchup-container">
                         <div class="team-select-wrapper">
-                            <span class="team-role-label" style="color: ${colorHex};">Local / Principal</span>
+                            <span class="team-role-label team-role-label--local">Local / Principal</span>
                             <select id="team-selector-a" class="team-select-dropdown" onchange="actualizarDashboardMetricas()">
         `;
 
@@ -42,11 +40,11 @@ async function cargarVistaMetricas() {
                         </div>
 
                         <div class="vs-badge-container">
-                            <span class="vs-badge" style="background-color: ${colorHex};">VS</span>
+                            <span class="vs-badge">VS</span>
                         </div>
 
                         <div class="team-select-wrapper">
-                            <span class="team-role-label" style="color: #94a3b8;">Rival / Visitante</span>
+                            <span class="team-role-label team-role-label--rival">Rival / Visitante</span>
                             <select id="team-selector-b" class="team-select-dropdown" onchange="actualizarDashboardMetricas()">
                                 <option value="-1" selected disabled>Selecciona rival...</option>
         `;
@@ -64,7 +62,7 @@ async function cargarVistaMetricas() {
                 <!-- Tarjeta 1: Puntuación General -->
                 <div class="metric-card" style="width: 100%;">
                     <div class="metric-title-wrapper">
-                        <span class="metric-card-title" style="color: ${colorHex};">Puntuación General</span>
+                        <span class="metric-card-title">Puntuación General</span>
                     </div>
                     <div class="chart-container" style="position: relative; height: 160px; width: 100%;">
                         <canvas id="chartPuntuacion"></canvas>
@@ -74,7 +72,7 @@ async function cargarVistaMetricas() {
                 <!-- Tarjeta 2: Desglose de Partidos -->
                 <div class="metric-card" style="width: 100%;">
                     <div class="metric-title-wrapper">
-                        <span class="metric-card-title" style="color: ${colorHex};">Desglose de Partidos (Ganados / Perdidos)</span>
+                        <span class="metric-card-title">Desglose de Partidos (Ganados / Perdidos)</span>
                     </div>
                     <div class="chart-container" style="position: relative; height: 220px; width: 100%;">
                         <canvas id="chartPartidos"></canvas>
@@ -84,7 +82,7 @@ async function cargarVistaMetricas() {
                 <!-- Tarjeta 3: Sets y Sanciones -->
                 <div class="metric-card" style="width: 100%;">
                     <div class="metric-title-wrapper">
-                        <span class="metric-card-title" style="color: ${colorHex};">Rendimiento en Sets y Sanciones</span>
+                        <span class="metric-card-title">Rendimiento en Sets y Sanciones</span>
                     </div>
                     <div class="chart-container" style="position: relative; height: 190px; width: 100%;">
                         <canvas id="chartSets"></canvas>
@@ -94,7 +92,7 @@ async function cargarVistaMetricas() {
                 <!-- Tarjeta 4: Volumen de Puntos de Juego -->
                 <div class="metric-card" style="width: 100%;">
                     <div class="metric-title-wrapper">
-                        <span class="metric-card-title" style="color: ${colorHex};">Volumen de Puntos de Juego (Tantos)</span>
+                        <span class="metric-card-title">Volumen de Puntos de Juego (Tantos)</span>
                     </div>
                     <div class="chart-container" style="position: relative; height: 160px; width: 100%;">
                         <canvas id="chartPuntosJuego"></canvas>
