@@ -1,10 +1,13 @@
-let categoriaActual = {
-    archivoPartidos: '',
-    archivoClasificacion: '',
-    subtitulo: '',
-    urlFvbcv: '',
-    tipo: 'senior'
+// Las 4 ligas, definidas una sola vez. Para añadir o cambiar una (archivos, enlace de la
+// federación...) solo hay que tocar aquí; index.html llama a cargarCategoria('<tipo>').
+const CATEGORIAS = {
+    senior:    { nombre: 'Senior Masculino',  subtitulo: 'Voleibol Senior Masculino',  archivoPartidos: 'partidos.json',          archivoClasificacion: 'clasificacion.json',          urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1825' },
+    femenino:  { nombre: 'Juvenil Femenino',  subtitulo: 'Voleibol Juvenil Femenino',  archivoPartidos: 'partidos_femenino.json', archivoClasificacion: 'clasificacion_femenino.json', urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1812' },
+    infantil:  { nombre: 'Infantil Femenino', subtitulo: 'Voleibol Infantil Femenino', archivoPartidos: 'partidos_infantil.json',  archivoClasificacion: 'clasificacion_infantil.json',  urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1850' },
+    cadete:    { nombre: 'Cadete Femenino',   subtitulo: 'Voleibol Cadete Femenino',   archivoPartidos: 'partidos_cadete.json',    archivoClasificacion: 'clasificacion_cadete.json',    urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1801' }
 };
+
+let categoriaActual = { ...CATEGORIAS.senior, tipo: 'senior' };
 let vistaActual = 'partidos'; // 'partidos', 'clasificacion' o 'metricas'
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -12,6 +15,11 @@ window.addEventListener('DOMContentLoaded', () => {
     inicializarMenuCircular();
     document.querySelectorAll('.category-card').forEach(hacerAccesible);
 });
+
+function esPendiente(p) {
+    const estado = p.estado ? p.estado.toLowerCase().trim() : '';
+    return estado === 'pendiente' || estado === 'programado';
+}
 
 // Hace que un elemento clicable se pueda usar también con teclado (Tab + Enter/Espacio)
 function hacerAccesible(el) {
@@ -32,13 +40,6 @@ function parsearFecha(strFecha) {
     return new Date(`${partes[2]}-${partes[1]}-${partes[0]}`);
 }
 
-function obtenerClaseCategoria(archivo) {
-    if (archivo.includes('femenino')) return 'categoria-femenino';
-    if (archivo.includes('infantil')) return 'categoria-infantil';
-    if (archivo.includes('cadete')) return 'categoria-cadete';
-    return 'categoria-senior';
-}
-
 // El color de cada liga se define una sola vez, en style.css (variables --liga).
 // Esta función lo lee de ahí; solo hace falta para las gráficas, que no usan CSS.
 function obtenerColorHex() {
@@ -50,46 +51,40 @@ function obtenerColorHex() {
 function inicializarMenuCircular() {
     const menuWrapper = document.getElementById('circularMenuWrapper');
     const menuToggleBtn = document.getElementById('menuToggleBtn');
-    const bottomNavBar = document.getElementById('bottom-nav-bar');
+    const puedeHover = () => window.matchMedia('(hover: hover)').matches;
 
-    if (menuToggleBtn && menuWrapper) {
-        menuToggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            menuWrapper.classList.toggle('active');
-            if (bottomNavBar) bottomNavBar.classList.toggle('expanded', menuWrapper.classList.contains('active'));
-        });
+    menuToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        // Con ratón el menú ya se abrió al pasar por encima, así que el clic no debe cerrarlo.
+        // Con el dedo o el teclado (e.detail === 0) el botón alterna abrir/cerrar.
+        const conRaton = puedeHover() && e.detail > 0;
+        establecerMenuAbierto(conRaton || !menuWrapper.classList.contains('active'));
+    });
 
-        menuWrapper.addEventListener('mouseenter', () => {
-            if (window.matchMedia('(hover: hover)').matches) {
-                menuWrapper.classList.add('active');
-                if (bottomNavBar) bottomNavBar.classList.add('expanded');
-            }
-        });
+    // En ordenador el menú también se abre al pasar el ratón
+    menuWrapper.addEventListener('mouseenter', () => { if (puedeHover()) establecerMenuAbierto(true); });
+    menuWrapper.addEventListener('mouseleave', () => { if (puedeHover()) establecerMenuAbierto(false); });
 
-        menuWrapper.addEventListener('mouseleave', () => {
-            if (window.matchMedia('(hover: hover)').matches) {
-                menuWrapper.classList.remove('active');
-                if (bottomNavBar) bottomNavBar.classList.remove('expanded');
-            }
-        });
+    // Se cierra al pulsar fuera o con Escape
+    document.addEventListener('click', (e) => {
+        if (!menuWrapper.contains(e.target)) cerrarMenuCircular();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarMenuCircular();
+    });
+}
 
-        document.addEventListener('click', (e) => {
-            if (!menuWrapper.contains(e.target)) {
-                cerrarMenuCircular();
-            }
-        });
-    }
+// Abre o cierra el menú: la clase "active" lo muestra y aria-expanded lo anuncia a lectores de pantalla
+function establecerMenuAbierto(abierto) {
+    document.getElementById('circularMenuWrapper').classList.toggle('active', abierto);
+    const boton = document.getElementById('menuToggleBtn');
+    boton.setAttribute('aria-expanded', abierto);
+    // El icono pasa de hamburguesa a ✕ mientras el menú está abierto
+    boton.querySelector('i').className = abierto ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
 }
 
 function cerrarMenuCircular() {
-    const menuWrapper = document.getElementById('circularMenuWrapper');
-    const bottomNavBar = document.getElementById('bottom-nav-bar');
-    if (menuWrapper) {
-        menuWrapper.classList.remove('active');
-    }
-    if (bottomNavBar) {
-        bottomNavBar.classList.remove('expanded');
-    }
+    establecerMenuAbierto(false);
 }
 
 // Selección de sección desde el menú circular
@@ -149,22 +144,15 @@ function abrirGoogleCalendar(p, categoriaTexto) {
 }
 
 async function cargarProximosPartidosGlobales() {
-    const equipos = [
-        { nombre: 'Senior Masculino', archivo: 'partidos.json', archivoClasif: 'clasificacion.json', subtitulo: 'Voleibol Senior Masculino', urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1825', tipo: 'senior' },
-        { nombre: 'Juvenil Femenino', archivo: 'partidos_femenino.json', archivoClasif: 'clasificacion_femenino.json', subtitulo: 'Voleibol Juvenil Femenino', urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1812', tipo: 'femenino' },
-        { nombre: 'Infantil Femenino', archivo: 'partidos_infantil.json', archivoClasif: 'clasificacion_infantil.json', subtitulo: 'Voleibol Infantil Femenino', urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1850', tipo: 'infantil' },
-        { nombre: 'Cadete Femenino', archivo: 'partidos_cadete.json', archivoClasif: 'clasificacion_cadete.json', subtitulo: 'Voleibol Cadete Femenino', urlFvbcv: 'https://fvbcv.com/exportar_competiciones.php?idens=1801', tipo: 'cadete' }
-    ];
-
     const contenedorPreviews = document.getElementById('global-previews-container');
     contenedorPreviews.innerHTML = '';
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
     const tiempoHoy = hoy.getTime();
 
-    for (const eq of equipos) {
+    for (const [tipo, eq] of Object.entries(CATEGORIAS)) {
         try {
-            const res = await fetch(`${eq.archivo}?t=${new Date().getTime()}`);
+            const res = await fetch(`${eq.archivoPartidos}?t=${Date.now()}`);
             if (!res.ok) continue;
             const partidos = await res.json();
 
@@ -172,8 +160,7 @@ async function cargarProximosPartidosGlobales() {
             let menorDif = Infinity;
 
             partidos.forEach(p => {
-                const estadoLimpio = p.estado ? p.estado.toLowerCase().trim() : '';
-                if (estadoLimpio === 'pendiente' || estadoLimpio === 'programado') {
+                if (esPendiente(p)) {
                     const f = parsearFecha(p.fecha);
                     if (f) {
                         const tiempoPartido = f.getTime();
@@ -199,14 +186,9 @@ async function cargarProximosPartidosGlobales() {
                 const rival = esCasa ? proximoPartido.visitante : proximoPartido.local;
                 const iconoCond = esCasa ? '<i class="fa-solid fa-house"></i>' : '<i class="fa-solid fa-car"></i>';
 
-                let claseColorCard = '';
-                if (eq.tipo === 'femenino') claseColorCard = 'femenino';
-                else if (eq.tipo === 'infantil') claseColorCard = 'infantil';
-                else if (eq.tipo === 'cadete') claseColorCard = 'cadete';
-
                 const cardMini = document.createElement('div');
-                cardMini.className = `global-preview-card ${claseColorCard}`;
-                cardMini.onclick = () => cargarCategoria(eq.archivo, eq.archivoClasif, eq.subtitulo, eq.urlFvbcv, eq.tipo);
+                cardMini.className = `global-preview-card ${tipo}`;
+                cardMini.onclick = () => cargarCategoria(tipo);
                 cardMini.innerHTML = `
                     <div class="gp-info">
                         <span class="gp-team-name">${eq.nombre}</span>
@@ -242,27 +224,18 @@ function volverAlSelector() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function cargarCategoria(archivoJson, archivoClasif, subtituloTexto, urlFvbcv, tipoCategoria = 'senior') {
-    categoriaActual = {
-        archivoPartidos: archivoJson,
-        archivoClasificacion: archivoClasif,
-        subtitulo: subtituloTexto,
-        urlFvbcv: urlFvbcv,
-        tipo: tipoCategoria
-    };
+function cargarCategoria(tipo) {
+    categoriaActual = { ...CATEGORIAS[tipo], tipo };
     vistaActual = 'partidos';
 
     // Activa el color de la liga en todo el sitio (variables --liga de style.css)
-    document.body.dataset.liga = tipoCategoria;
+    document.body.dataset.liga = tipo;
 
     document.getElementById('selector-screen').style.display = 'none';
-    
-    const navBar = document.getElementById('bottom-nav-bar');
-    navBar.className = `bottom-nav-bar categoria-${tipoCategoria}`;
-    navBar.style.display = 'flex';
+    document.getElementById('bottom-nav-bar').style.display = 'flex';
 
-    document.getElementById('fvbcv-link').href = urlFvbcv;
-    document.getElementById('main-subtitle').innerText = subtituloTexto;
+    document.getElementById('fvbcv-link').href = categoriaActual.urlFvbcv;
+    document.getElementById('main-subtitle').innerText = categoriaActual.subtitulo;
 
     renderizarVistaActual();
 }
@@ -300,11 +273,9 @@ function renderizarVistaActual() {
 async function cargarPartidos(archivoJson) {
     const contenedor = document.getElementById('partidos-container');
     contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px;">Cargando partidos...</p>';
-    
-    const claseCat = obtenerClaseCategoria(archivoJson);
 
     try {
-        const respuesta = await fetch(`${archivoJson}?t=${new Date().getTime()}`);
+        const respuesta = await fetch(`${archivoJson}?t=${Date.now()}`);
         const partidosGuardados = await respuesta.json();
         contenedor.innerHTML = '';
 
@@ -329,11 +300,11 @@ async function cargarPartidos(archivoJson) {
 
         for (let i = 1; i <= totalJornadas; i++) {
             const card = document.createElement('div');
-            card.className = `card ${claseCat}`;
+            card.className = 'card';
             const p = mapaPartidos[i];
 
             if (!p) {
-                card.className = `card descanso-card ${claseCat}`;
+                card.className = 'card descanso-card';
                 card.innerHTML = `
                     <span class="jornada-badge">JORNADA ${i}</span>
                     <div class="descanso-title"><i class="fa-solid fa-mug-hot"></i> DESCANSO</div>
@@ -408,8 +379,7 @@ async function cargarPartidos(archivoJson) {
                     btnCalendar.onclick = () => abrirGoogleCalendar(p, categoriaActual.subtitulo);
                 }
 
-                const estadoLimpio = p.estado ? p.estado.toLowerCase().trim() : '';
-                if (estadoLimpio === 'pendiente' || estadoLimpio === 'programado') {
+                if (esPendiente(p)) {
                     const fechaPartido = parsearFecha(p.fecha);
                     if (fechaPartido) {
                         const tiempoPartido = fechaPartido.getTime();
@@ -452,17 +422,15 @@ async function cargarPartidos(archivoJson) {
 async function cargarClasificacion(archivoJson) {
     const contenedor = document.getElementById('clasificacion-container');
     contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px;">Cargando clasificación...</p>';
-    
-    const claseCat = obtenerClaseCategoria(archivoJson);
 
     try {
-        const respuesta = await fetch(`${archivoJson}?t=${new Date().getTime()}`);
+        const respuesta = await fetch(`${archivoJson}?t=${Date.now()}`);
         if (!respuesta.ok) throw new Error("No hay datos de clasificación disponibles todavía.");
         const filas = await respuesta.json();
 
         let html = `
             <div class="table-responsive">
-                <table class="standings-table ${claseCat}">
+                <table class="standings-table">
                     <thead>
                         <tr>
                             <th>POS</th>

@@ -5,7 +5,7 @@
 .metrics-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
@@ -38,10 +38,6 @@
     gap: 6px;
     flex: 1;
     min-width: 0;
-}
-
-.team-select-wrapper .team-select-dropdown {
-    width: 100%;
 }
 
 .team-role-label {
@@ -77,20 +73,13 @@
     }
 }
 
-.metrics-label {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
 .team-select-dropdown {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-glow);
+    width: 100%;
+    background-color: var(--card-bg, #1e293b);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     color: #fff;
-    padding: 10px 14px;
-    border-radius: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.9rem;
     font-weight: 600;
@@ -102,12 +91,6 @@
 .team-select-dropdown:focus {
     border-color: var(--liga);
     box-shadow: 0 0 10px rgba(var(--liga-rgb), 0.3);
-}
-
-.metrics-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
 }
 
 .metric-card {
@@ -140,90 +123,10 @@
     border-left: 4px solid var(--liga);
 }
 
-.info-icon-btn {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: var(--text-muted);
-    border-radius: 50%;
-    width: 22px;
-    height: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.7rem;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
-
-.info-icon-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.metric-explanation {
-    font-size: 0.75rem;
-    line-height: 1.4;
-    color: var(--text-muted);
-    background: rgba(0, 0, 0, 0.3);
-    padding: 10px 12px;
-    border-radius: 10px;
-    border-left: 3px solid var(--liga);
-    width: 100%;
-    display: none;
-    animation: fadeIn 0.2s ease-in-out;
-}
-
 .chart-container {
     position: relative;
     width: 100%;
     height: 220px;
-}
-
-.kpi-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.kpi-box {
-    background: var(--card-bg);
-    border: 1px solid var(--border-glow);
-    border-radius: 16px;
-    padding: 16px;
-    text-align: center;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-}
-
-.kpi-value {
-    font-size: 1.6rem;
-    font-weight: 800;
-}
-
-.kpi-title {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-}
-
-/* Forzar que las opciones del desplegable se vean siempre con texto blanco y fondo oscuro */
-.team-select-dropdown {
-    background-color: var(--card-bg, #1e293b);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    outline: none;
 }
 
 .team-select-dropdown option {
