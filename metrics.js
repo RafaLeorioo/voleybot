@@ -1,5 +1,26 @@
 let chartsInstancias = {};
 
+// En el móvil, al tocar una barra Chart.js muestra un cuadro con los datos y no lo quita solo.
+// Lo ocultamos al tocar fuera de las gráficas o a los pocos segundos.
+function ocultarTooltipsGraficas() {
+    Object.values(chartsInstancias).forEach(chart => {
+        chart.setActiveElements([]);
+        chart.tooltip.setActiveElements([], { x: 0, y: 0 });
+        chart.update('none');
+    });
+}
+
+let temporizadorTooltip;
+document.addEventListener('touchstart', (e) => {
+    clearTimeout(temporizadorTooltip);
+    if (!e.target.closest('.chart-container')) ocultarTooltipsGraficas();
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+    if (e.target.closest('.chart-container')) {
+        temporizadorTooltip = setTimeout(ocultarTooltipsGraficas, 2500);
+    }
+}, { passive: true });
+
 async function cargarVistaMetricas() {
     const contenedor = document.getElementById('metrics-container');
     contenedor.style.display = 'flex';

@@ -151,9 +151,7 @@ body {
     border: 1px solid rgba(var(--liga-rgb), 0.35);
     border-radius: 999px;
     z-index: 1000;
-    /* sombra normal + un halo suave con el color de la liga */
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55),
-                0 8px 28px -8px rgba(var(--liga-rgb), 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
 .nav-back-btn {
@@ -193,11 +191,11 @@ body {
     align-items: center;
     gap: 9px;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(var(--liga-rgb), 0.4);
-    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.15s, filter 0.2s;
 }
 
-.menu-main-toggle-btn:hover { box-shadow: 0 8px 22px rgba(var(--liga-rgb), 0.55); }
+.menu-main-toggle-btn:hover { filter: brightness(1.08); }
 .menu-main-toggle-btn:active { transform: scale(0.96); }
 
 /* Panel de secciones: se abre hacia arriba, pegado al botón Menú */
