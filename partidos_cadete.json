@@ -137,10 +137,10 @@
         "local": "CV ELCHE - B",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB. UMH (ELCHE)",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "3-0",
+        "parciales": "25-23/25-10/25-18",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 12",

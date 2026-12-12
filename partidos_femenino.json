@@ -163,10 +163,10 @@
         "local": "CV DAYA NUEVA",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB.MUN. DAYA NUEVA",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "1-3",
+        "parciales": "18-25/22-25/25-20/20-25",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 14",
