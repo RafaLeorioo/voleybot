@@ -36,6 +36,9 @@ jobs:
         run: python bot.py
 
       - name: 🚀 Subir cambios si hay novedades
+        # Solo en main: si lanzas una prueba manual desde otra rama, el bot enseña
+        # en el registro lo que cambiaría pero no guarda nada ni toca los JSON.
+        if: github.ref_name == 'main'
         run: |
           git config --global user.name "VoleyBot Actions"
           git config --global user.email "bot@actions.github.com"

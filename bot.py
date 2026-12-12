@@ -89,6 +89,15 @@ def extraer_clasificacion(pdf_path, json_output_path):
     except Exception as e:
         print(f"❌ Error en clasificación: {e}")
 
+def separar_fecha_hora(celda):
+    """Convierte la celda FECHA del PDF ('12/12/2026 18:00') en ('12/12/2026', '18:00').
+    Devuelve None si no se entiende, para no borrar una fecha buena por un texto raro."""
+    m = re.search(r'(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2})', str(celda or ""))
+    if not m:
+        return None
+    dia, mes, anio, hora, minutos = m.groups()
+    return f"{int(dia):02d}/{int(mes):02d}/{anio}", f"{int(hora):02d}:{minutos}"
+
 def extraer_partidos(pdf_path, json_output_path):
     try:
         partidos_existentes = []
@@ -114,6 +123,14 @@ def extraer_partidos(pdf_path, json_output_path):
 
                         for p in partidos_existentes:
                             if p.get("local", "").strip().upper() == local_pdf and p.get("visitante", "").strip().upper() == visitante_pdf:
+                                # Fecha y hora: si la federación las cambia, se actualizan aquí también
+                                nueva = separar_fecha_hora(row[1])
+                                if nueva and (p.get("fecha") != nueva[0] or p.get("hora") != nueva[1]):
+                                    print(f"📅 Cambio de horario ({local_pdf} vs {visitante_pdf}): "
+                                          f"{p.get('fecha')} {p.get('hora')} → {nueva[0]} {nueva[1]}")
+                                    p["fecha"], p["hora"] = nueva
+                                    actualizados += 1
+
                                 match_res = re.search(r'([0-3]\s*-\s*[0-3])', celda_res)
                                 
                                 if match_res:
