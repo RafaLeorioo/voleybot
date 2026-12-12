@@ -1,8 +1,6 @@
 :root {
     --bg-dark: #0a0e17;
     --card-bg: rgba(23, 31, 48, 0.85);
-    --border-glow: rgba(16, 185, 129, 0.25);
-    --accent-color: #10b981;
     --text-main: #ffffff;
     --text-muted: #94a3b8;
     
@@ -10,6 +8,66 @@
     --win-bg: rgba(16, 185, 129, 0.15);
     --loss-glow: #ef4444;
     --pending-bg: rgba(148, 163, 184, 0.1);
+}
+
+/* ==========================================
+   COLOR DE CADA LIGA
+   Aquí está TODO el color de las ligas. app.js pone body[data-liga="..."]
+   al entrar en una liga y el resto del CSS usa estas variables, así que
+   si cambias un color aquí, cambia en todo el sitio (también en las gráficas).
+   Victoria / derrota / pendiente no dependen de la liga.
+   ========================================== */
+body {
+    --liga: #10b981;            /* color principal: rellenos y bordes */
+    --liga-rgb: 16, 185, 129;   /* el mismo, para usarlo con transparencia */
+    --liga-claro: #34d399;      /* versión clara: texto sobre fondo oscuro */
+    --liga-suave: #a7f3d0;      /* versión muy clara: títulos y detalles */
+    --liga-2-rgb: 139, 92, 246; /* segundo brillo del fondo (solo en la portada) */
+    --accent-color: var(--liga);
+    --border-glow: rgba(var(--liga-rgb), 0.25);
+}
+
+/* Verde · Senior Masculino */
+body[data-liga="senior"],
+.category-card.senior {
+    --liga: #10b981;
+    --liga-rgb: 16, 185, 129;
+    --liga-claro: #34d399;
+    --liga-suave: #a7f3d0;
+    --liga-2-rgb: 16, 185, 129;
+}
+
+/* Rosa · Juvenil Femenino */
+body[data-liga="femenino"],
+.category-card.femenino,
+.global-preview-card.femenino {
+    --liga: #ec4899;
+    --liga-rgb: 236, 72, 153;
+    --liga-claro: #f472b6;
+    --liga-suave: #fbcfe8;
+    --liga-2-rgb: 236, 72, 153;
+}
+
+/* Morado · Infantil Femenino */
+body[data-liga="infantil"],
+.category-card.infantil,
+.global-preview-card.infantil {
+    --liga: #8b5cf6;
+    --liga-rgb: 139, 92, 246;
+    --liga-claro: #a78bfa;
+    --liga-suave: #ddd6fe;
+    --liga-2-rgb: 139, 92, 246;
+}
+
+/* Amarillo · Cadete Femenino */
+body[data-liga="cadete"],
+.category-card.cadete,
+.global-preview-card.cadete {
+    --liga: #f59e0b;
+    --liga-rgb: 245, 158, 11;
+    --liga-claro: #fbbf24;
+    --liga-suave: #fde68a;
+    --liga-2-rgb: 245, 158, 11;
 }
 
 * {
@@ -22,8 +80,8 @@ body {
     font-family: 'Plus Jakarta Sans', sans-serif;
     background-color: var(--bg-dark);
     background-image:
-        radial-gradient(900px 500px at 50% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
-        radial-gradient(600px 400px at 100% 100%, rgba(139, 92, 246, 0.09), transparent 60%);
+        radial-gradient(900px 500px at 50% -10%, rgba(var(--liga-rgb), 0.14), transparent 60%),
+        radial-gradient(600px 400px at 100% 100%, rgba(var(--liga-2-rgb), 0.09), transparent 60%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     color: var(--text-main);
@@ -49,7 +107,7 @@ body {
     display: block;
     margin-left: auto;
     margin-right: auto;
-    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.5));
+    filter: drop-shadow(0 0 10px rgba(var(--liga-rgb), 0.5));
 }
 
 .header h1 {
@@ -57,7 +115,7 @@ body {
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    background: linear-gradient(135deg, #fff 0%, #a7f3d0 100%);
+    background: linear-gradient(135deg, #fff 0%, var(--liga-suave) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -65,9 +123,9 @@ body {
 
 .header p {
     display: inline-block;
-    color: #a7f3d0;
-    background: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.25);
+    color: var(--liga-suave);
+    background: rgba(var(--liga-rgb), 0.1);
+    border: 1px solid rgba(var(--liga-rgb), 0.25);
     font-size: 0.82rem;
     font-weight: 600;
     margin-top: 8px;
@@ -133,7 +191,7 @@ body {
 }
 
 .menu-main-toggle-btn {
-    background: var(--accent-color, #10b981);
+    background: var(--liga);
     color: #0f172a;
     border: none;
     padding: 10px 22px;
@@ -164,7 +222,7 @@ body {
     background: rgba(15, 23, 42, 0.95);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(var(--liga-rgb), 0.3);
     border-radius: 25px;
     padding: 12px 10px;
     margin-bottom: 6px; /* Conexión visual directa */
@@ -225,13 +283,13 @@ body {
 
 .circular-option-btn.active-section {
     background: rgba(255, 255, 255, 0.12);
+    color: var(--liga);
     font-weight: 800;
 }
 
-.bottom-nav-bar.categoria-senior { border-color: rgba(16, 185, 129, 0.4); }
-.bottom-nav-bar.categoria-femenino { border-color: rgba(236, 72, 153, 0.4); }
-.bottom-nav-bar.categoria-infantil { border-color: rgba(139, 92, 246, 0.4); }
-.bottom-nav-bar.categoria-cadete { border-color: rgba(245, 158, 11, 0.4); }
+.bottom-nav-bar {
+    border-color: rgba(var(--liga-rgb), 0.4);
+}
 
 /* Menú 2x2 */
 .selector-screen {
@@ -261,7 +319,7 @@ body {
 
 .category-card {
     background: var(--card-bg);
-    border: 1px solid var(--border-glow);
+    border: 1px solid rgba(var(--liga-rgb), 0.4);
     border-radius: 18px;
     padding: 20px 12px 16px;
     text-align: center;
@@ -284,34 +342,26 @@ body {
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #10b981, #34d399);
+    background: linear-gradient(90deg, var(--liga), var(--liga-claro));
 }
-
-.category-card.femenino::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
-.category-card.infantil::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-.category-card.cadete::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
 
 .category-card:hover {
     transform: translateY(-3px);
-    border-color: #10b981;
+    border-color: var(--liga);
 }
 
 .category-icon {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: rgba(16, 185, 129, 0.12);
-    color: #34d399;
+    background: rgba(var(--liga-rgb), 0.12);
+    color: var(--liga-claro);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.3rem;
-    border: 1px solid rgba(16, 185, 129, 0.3);
+    border: 1px solid rgba(var(--liga-rgb), 0.3);
 }
-
-.category-card.femenino .category-icon { background: rgba(236, 72, 153, 0.12); color: #f472b6; border-color: rgba(236, 72, 153, 0.3); }
-.category-card.infantil .category-icon { background: rgba(139, 92, 246, 0.12); color: #a78bfa; border-color: rgba(139, 92, 246, 0.3); }
-.category-card.cadete .category-icon { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border-color: rgba(245, 158, 11, 0.3); }
 
 .category-card h2 {
     font-size: 1.05rem;
@@ -332,12 +382,9 @@ body {
 .category-card .category-badge-action {
     font-size: 0.8rem;
     font-weight: 700;
-    color: #34d399;
+    color: var(--liga-claro);
     margin-top: 2px;
 }
-.category-card.femenino .category-badge-action { color: #f472b6; }
-.category-card.infantil .category-badge-action { color: #a78bfa; }
-.category-card.cadete .category-badge-action { color: #fbbf24; }
 
 /* Mini Previews (Próximos Encuentros) */
 .global-preview-card {
@@ -361,15 +408,11 @@ body {
     left: 0;
     width: 100%;
     height: 3px;
-    background: linear-gradient(90deg, #10b981, #34d399);
+    background: linear-gradient(90deg, var(--liga), var(--liga-claro));
 }
 
-.global-preview-card.femenino::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
-.global-preview-card.infantil::before { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
-.global-preview-card.cadete::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-
 .global-preview-card:hover {
-    border-color: #10b981;
+    border-color: var(--liga);
     transform: translateY(-2px);
 }
 
@@ -383,12 +426,8 @@ body {
     font-size: 0.75rem;
     font-weight: 800;
     text-transform: uppercase;
-    color: #34d399;
+    color: var(--liga-claro);
 }
-
-.global-preview-card.femenino .gp-team-name { color: #f472b6; }
-.global-preview-card.infantil .gp-team-name { color: #a78bfa; }
-.global-preview-card.cadete .gp-team-name { color: #fbbf24; }
 
 .gp-matchup {
     font-size: 0.82rem;
@@ -415,34 +454,23 @@ body {
     backdrop-filter: blur(10px);
 }
 
-/* Colores Dinámicos y Brillos por Categoría */
-.card.categoria-senior { border-left: 4px solid #10b981; }
-.card.categoria-senior .jornada-badge { color: #34d399 !important; }
-.card.categoria-senior.next-match { border-color: #10b981 !important; box-shadow: 0 0 20px rgba(16, 185, 129, 0.4) !important; }
-.standings-table.categoria-senior th { background: rgba(16, 185, 129, 0.2) !important; color: #34d399 !important; }
-.team.highlight.categoria-senior { color: #34d399 !important; }
-.standings-table.categoria-senior tr.biarense-row { background: rgba(16, 185, 129, 0.2) !important; }
-
-.card.categoria-femenino { border-left: 4px solid #ec4899; }
-.card.categoria-femenino .jornada-badge { color: #f472b6 !important; }
-.card.categoria-femenino.next-match { border-color: #ec4899 !important; box-shadow: 0 0 20px rgba(236, 72, 153, 0.4) !important; }
-.standings-table.categoria-femenino th { background: rgba(236, 72, 153, 0.2) !important; color: #f472b6 !important; }
-.team.highlight.categoria-femenino { color: #f472b6 !important; }
-.standings-table.categoria-femenino tr.biarense-row { background: rgba(236, 72, 153, 0.2) !important; }
-
-.card.categoria-infantil { border-left: 4px solid #8b5cf6; }
-.card.categoria-infantil .jornada-badge { color: #a78bfa !important; }
-.card.categoria-infantil.next-match { border-color: #8b5cf6 !important; box-shadow: 0 0 20px rgba(139, 92, 246, 0.4) !important; }
-.standings-table.categoria-infantil th { background: rgba(139, 92, 246, 0.2) !important; color: #a78bfa !important; }
-.team.highlight.categoria-infantil { color: #a78bfa !important; }
-.standings-table.categoria-infantil tr.biarense-row { background: rgba(139, 92, 246, 0.2) !important; }
-
-.card.categoria-cadete { border-left: 4px solid #f59e0b; }
-.card.categoria-cadete .jornada-badge { color: #fbbf24 !important; }
-.card.categoria-cadete.next-match { border-color: #f59e0b !important; box-shadow: 0 0 20px rgba(245, 158, 11, 0.4) !important; }
-.standings-table.categoria-cadete th { background: rgba(245, 158, 11, 0.2) !important; color: #fbbf24 !important; }
-.team.highlight.categoria-cadete { color: #fbbf24 !important; }
-.standings-table.categoria-cadete tr.biarense-row { background: rgba(245, 158, 11, 0.2) !important; }
+/* Colores dinámicos por liga: todos salen de las variables --liga de arriba */
+body[data-liga] .card { border-left: 4px solid var(--liga); }
+body[data-liga] .card.next-match {
+    border-color: var(--liga);
+    box-shadow: 0 0 20px rgba(var(--liga-rgb), 0.4);
+}
+.jornada-badge { color: var(--liga-claro); }
+.team.highlight { color: var(--liga-claro); }
+.standings-table th {
+    background: rgba(var(--liga-rgb), 0.2);
+    color: var(--liga-claro);
+}
+.standings-table tr.biarense-row {
+    background: rgba(var(--liga-rgb), 0.2);
+    font-weight: 700;
+}
+.standings-table tr.biarense-row td { color: #fff; }
 
 .card-header {
     display: flex;
@@ -520,7 +548,7 @@ body {
 .sets-text {
     font-size: 0.85rem;
     font-weight: 700;
-    color: #a7f3d0;
+    color: var(--liga-claro);
 }
 
 .details {
@@ -583,16 +611,37 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(16, 185, 129, 0.05);
-    border: 1px solid rgba(16, 185, 129, 0.15);
+    background: rgba(var(--liga-rgb), 0.08);
+    border: 1px solid rgba(var(--liga-rgb), 0.25);
     padding: 8px 12px;
     border-radius: 8px;
-    color: #a7f3d0;
+    color: var(--liga-claro);
+    margin-bottom: 4px;
+}
+
+.location-box i,
+.location-box strong {
+    color: var(--liga-claro);
+}
+
+/* Botones de las tarjetas: el calendario con borde y texto de la liga,
+   Maps relleno con el color de la liga y texto oscuro (mejor contraste) */
+.calendar-btn {
+    color: var(--liga-claro);
+    border-color: rgba(var(--liga-rgb), 0.3);
+}
+
+.calendar-btn.maps-btn {
+    background: var(--liga);
+    border-color: var(--liga);
+    color: #0f172a;
+}
+
+.calendar-btn.maps-btn:hover {
+    background: var(--liga-claro);
 }
 
 .maps-btn {
-    background: #10b981;
-    color: white;
     text-decoration: none;
     font-size: 0.75rem;
     font-weight: 700;
@@ -656,34 +705,20 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-.category-card.senior:hover, .category-card.senior:focus {
-    border-color: #10b981 !important;
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4) !important;
-    background: rgba(16, 185, 129, 0.15) !important;
+/* Tarjetas de categoría de la portada: al pasar el ratón o enfocar, brillan con SU color */
+.category-card:hover,
+.category-card:focus {
+    border-color: var(--liga);
+    box-shadow: 0 0 15px rgba(var(--liga-rgb), 0.4);
+    background: rgba(var(--liga-rgb), 0.15);
 }
 
-.category-card.femenino:hover, .category-card.femenino:focus {
-    border-color: #ec4899 !important;
-    box-shadow: 0 0 15px rgba(236, 72, 153, 0.4) !important;
-    background: rgba(236, 72, 153, 0.15) !important;
+/* Insignia "Finalizado" con el color de la liga */
+.status-finalizado {
+    background: rgba(var(--liga-rgb), 0.15);
+    color: var(--liga-claro);
+    border: 1px solid rgba(var(--liga-rgb), 0.5);
 }
-
-.category-card.infantil:hover, .category-card.infantil:focus {
-    border-color: #8b5cf6 !important;
-    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
-    background: rgba(139, 92, 246, 0.15) !important;
-}
-
-.category-card.cadete:hover, .category-card.cadete:focus {
-    border-color: #f59e0b !important;
-    box-shadow: 0 0 15px rgba(245, 158, 11, 0.4) !important;
-    background: rgba(245, 158, 11, 0.15) !important;
-}
-
-.category-card.senior { border: 1px solid rgba(16, 185, 129, 0.4) !important; }
-.category-card.femenino { border: 1px solid rgba(236, 72, 153, 0.4) !important; }
-.category-card.infantil { border: 1px solid rgba(139, 92, 246, 0.4) !important; }
-.category-card.cadete { border: 1px solid rgba(245, 158, 11, 0.4) !important; }
 
 /* ==========================================
    MEJORAS DE DISEÑO

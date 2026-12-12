@@ -13,14 +13,68 @@
 }
 
 .metrics-selector-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
     border-radius: 16px;
     padding: 14px 18px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* Selector "cara a cara": en móvil los dos equipos van uno encima de otro
+   con el VS en medio; en pantallas anchas, en fila */
+.matchup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.team-select-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.team-select-wrapper .team-select-dropdown {
+    width: 100%;
+}
+
+.team-role-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.team-role-label--local { color: var(--liga-claro); }
+.team-role-label--rival { color: var(--text-muted); }
+
+.vs-badge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vs-badge {
+    background: var(--liga);
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
+@media (min-width: 640px) {
+    .matchup-container {
+        flex-direction: row;
+        align-items: flex-end;
+    }
 }
 
 .metrics-label {
@@ -33,7 +87,7 @@
 
 .team-select-dropdown {
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--border-glow);
     color: #fff;
     padding: 10px 14px;
     border-radius: 10px;
@@ -46,8 +100,8 @@
 }
 
 .team-select-dropdown:focus {
-    border-color: var(--accent-color);
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    border-color: var(--liga);
+    box-shadow: 0 0 10px rgba(var(--liga-rgb), 0.3);
 }
 
 .metrics-grid {
@@ -57,8 +111,8 @@
 }
 
 .metric-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
     border-radius: 16px;
     padding: 18px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
@@ -77,6 +131,13 @@
 .metric-card-title {
     font-size: 0.95rem;
     font-weight: 700;
+    color: var(--liga-claro);
+}
+
+/* Tarjetas de Stats: mismo borde lateral con el color de la liga que las de partidos */
+.metrics-selector-card,
+.metric-card {
+    border-left: 4px solid var(--liga);
 }
 
 .info-icon-btn {
@@ -109,7 +170,7 @@
     background: rgba(0, 0, 0, 0.3);
     padding: 10px 12px;
     border-radius: 10px;
-    border-left: 3px solid var(--accent-color);
+    border-left: 3px solid var(--liga);
     width: 100%;
     display: none;
     animation: fadeIn 0.2s ease-in-out;
@@ -128,8 +189,8 @@
 }
 
 .kpi-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    border: 1px solid var(--border-glow);
     border-radius: 16px;
     padding: 16px;
     text-align: center;
