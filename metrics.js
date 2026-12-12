@@ -6,7 +6,7 @@ async function cargarVistaMetricas() {
     contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px;">Cargando datos métricos...</p>';
 
     try {
-        const respuesta = await fetch(`${categoriaActual.archivoClasificacion}?t=${new Date().getTime()}`);
+        const respuesta = await fetch(`${categoriaActual.archivoClasificacion}?t=${Date.now()}`);
         if (!respuesta.ok) throw new Error("No hay datos disponibles para las métricas.");
         const equipos = await respuesta.json();
 
@@ -17,7 +17,7 @@ async function cargarVistaMetricas() {
         let indexB = -1;
 
         let html = `
-            <div class="metrics-wrapper" style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
+            <div class="metrics-wrapper">
                 
                 <!-- Tarjeta de Selección Dual Cara a Cara Mejorada -->
                 <div class="metrics-selector-card">
@@ -60,41 +60,41 @@ async function cargarVistaMetricas() {
                 </div>
 
                 <!-- Tarjeta 1: Puntuación General -->
-                <div class="metric-card" style="width: 100%;">
+                <div class="metric-card">
                     <div class="metric-title-wrapper">
                         <span class="metric-card-title">Puntuación General</span>
                     </div>
-                    <div class="chart-container" style="position: relative; height: 160px; width: 100%;">
+                    <div class="chart-container" style="height: 160px;">
                         <canvas id="chartPuntuacion"></canvas>
                     </div>
                 </div>
 
                 <!-- Tarjeta 2: Desglose de Partidos -->
-                <div class="metric-card" style="width: 100%;">
+                <div class="metric-card">
                     <div class="metric-title-wrapper">
                         <span class="metric-card-title">Desglose de Partidos (Ganados / Perdidos)</span>
                     </div>
-                    <div class="chart-container" style="position: relative; height: 220px; width: 100%;">
+                    <div class="chart-container" style="height: 220px;">
                         <canvas id="chartPartidos"></canvas>
                     </div>
                 </div>
 
                 <!-- Tarjeta 3: Sets y Sanciones -->
-                <div class="metric-card" style="width: 100%;">
+                <div class="metric-card">
                     <div class="metric-title-wrapper">
                         <span class="metric-card-title">Rendimiento en Sets y Sanciones</span>
                     </div>
-                    <div class="chart-container" style="position: relative; height: 190px; width: 100%;">
+                    <div class="chart-container" style="height: 190px;">
                         <canvas id="chartSets"></canvas>
                     </div>
                 </div>
 
                 <!-- Tarjeta 4: Volumen de Puntos de Juego -->
-                <div class="metric-card" style="width: 100%;">
+                <div class="metric-card">
                     <div class="metric-title-wrapper">
                         <span class="metric-card-title">Volumen de Puntos de Juego (Tantos)</span>
                     </div>
-                    <div class="chart-container" style="position: relative; height: 160px; width: 100%;">
+                    <div class="chart-container" style="height: 160px;">
                         <canvas id="chartPuntosJuego"></canvas>
                     </div>
                 </div>
@@ -218,7 +218,7 @@ function actualizarDashboardMetricas() {
     const datosA = extraerDatosBloques(eqA);
     const datosB = eqB ? extraerDatosBloques(eqB) : null;
 
-    const colorHex = obtenerColorHex(categoriaActual.tipo);
+    const colorHex = obtenerColorHex();
     const colorRival = 'rgba(148, 163, 184, 0.7)';
 
     // Renderizar las 4 gráficas independientes (con o sin rival)

@@ -4,9 +4,6 @@
     --text-main: #ffffff;
     --text-muted: #94a3b8;
     
-    --win-glow: #10b981;
-    --win-bg: rgba(16, 185, 129, 0.15);
-    --loss-glow: #ef4444;
     --pending-bg: rgba(148, 163, 184, 0.1);
 }
 
@@ -15,7 +12,6 @@
    Aquí está TODO el color de las ligas. app.js pone body[data-liga="..."]
    al entrar en una liga y el resto del CSS usa estas variables, así que
    si cambias un color aquí, cambia en todo el sitio (también en las gráficas).
-   Victoria / derrota / pendiente no dependen de la liga.
    ========================================== */
 body {
     --liga: #10b981;            /* color principal: rellenos y bordes */
@@ -23,7 +19,6 @@ body {
     --liga-claro: #34d399;      /* versión clara: texto sobre fondo oscuro */
     --liga-suave: #a7f3d0;      /* versión muy clara: títulos y detalles */
     --liga-2-rgb: 139, 92, 246; /* segundo brillo del fondo (solo en la portada) */
-    --accent-color: var(--liga);
     --border-glow: rgba(var(--liga-rgb), 0.25);
 }
 
@@ -139,156 +134,180 @@ body {
 }
 
 /* ==========================================
-   BARRA Y MENÚ CIRCULAR INFERIOR FLOTANTE
+   BARRA INFERIOR FLOTANTE (volver + menú de secciones)
    ========================================== */
 .bottom-nav-bar {
     position: fixed;
-    bottom: 24px;
+    bottom: calc(18px + env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 8px 12px;
-    border-radius: 40px;
-    display: none;
+    display: none; /* app.js la muestra (flex) al entrar en una liga */
     align-items: center;
-    justify-content: space-between;
-    gap: 15px;
+    gap: 10px;
+    padding: 6px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(var(--liga-rgb), 0.35);
+    border-radius: 999px;
     z-index: 1000;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-    width: auto; /* Se ajusta exactamente al espacio de los botones sin dejar huecos */
-    min-width: 200px;
-    box-sizing: border-box;
+    /* sombra normal + un halo suave con el color de la liga */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55),
+                0 8px 28px -8px rgba(var(--liga-rgb), 0.45);
 }
 
 .nav-back-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    font-size: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.2s, transform 0.15s;
 }
 
-.nav-back-btn:hover {
-    transform: scale(1.08);
-    background: rgba(255, 255, 255, 0.15);
-}
+.nav-back-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.nav-back-btn:active { transform: scale(0.92); }
 
 .circular-menu-wrapper {
     position: relative;
     display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .menu-main-toggle-btn {
-    background: var(--liga);
-    color: #0f172a;
+    height: 44px;
+    padding: 0 22px 0 18px;
     border: none;
-    padding: 10px 22px;
-    border-radius: 30px;
-    font-weight: 800;
-    font-size: 0.88rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--liga-claro), var(--liga));
+    color: #0f172a;
     font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-    transition: transform 0.2s, background-color 0.2s;
-    z-index: 1002;
+    box-shadow: 0 6px 18px rgba(var(--liga-rgb), 0.4);
+    transition: transform 0.15s, box-shadow 0.2s;
 }
 
-.menu-main-toggle-btn:hover {
-    transform: scale(1.05);
-}
+.menu-main-toggle-btn:hover { box-shadow: 0 8px 22px rgba(var(--liga-rgb), 0.55); }
+.menu-main-toggle-btn:active { transform: scale(0.96); }
 
-/* EXTENSIÓN DIRECTA DESDE EL BOTÓN MENÚ */
+/* Panel de secciones: se abre hacia arriba, pegado al botón Menú */
 .circular-options-container {
     position: absolute;
     bottom: 100%;
-    right: 0; /* Lo alinea exactamente al borde derecho, justo encima del botón Menú */
-    transform: translateY(10px) scaleY(0);
-    transform-origin: bottom right;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(var(--liga-rgb), 0.3);
-    border-radius: 25px;
-    padding: 12px 10px;
-    margin-bottom: 6px; /* Conexión visual directa */
+    right: 0;
+    margin-bottom: 12px;
+    width: max-content;
+    min-width: 200px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s;
+    gap: 2px;
+    background: #0f172a;
+    border: 1px solid rgba(var(--liga-rgb), 0.3);
+    border-radius: 22px;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.55);
     opacity: 0;
+    transform: translateY(8px) scale(0.94);
+    transform-origin: bottom right;
     pointer-events: none;
+    transition: opacity 0.18s, transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
     z-index: 1001;
-    width: max-content; /* Se ajusta al tamaño de sus opciones de forma limpia */
-    min-width: 160px;
-    box-sizing: border-box;
 }
 
-/* Puente invisible para que no se cierre al pasar el ratón por PC */
+/* Puente invisible sobre el hueco, para que en ordenador no se cierre al mover el ratón */
 .circular-options-container::after {
     content: '';
     position: absolute;
-    bottom: -10px;
     left: 0;
-    width: 100%;
-    height: 12px;
-    background: transparent;
+    right: 0;
+    bottom: -14px;
+    height: 14px;
 }
 
 .circular-menu-wrapper.active .circular-options-container {
-    transform: translateY(0) scaleY(1);
     opacity: 1;
+    transform: none;
     pointer-events: auto;
 }
 
 .circular-option-btn {
-    background: transparent;
+    position: relative;
+    width: 100%;
+    padding: 8px 14px 8px 8px;
     border: none;
-    color: #94a3b8;
-    padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 15px;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
-    text-decoration: none;
-    text-align: left;
     transition: background 0.2s, color 0.2s;
-    width: 100%;
-    box-sizing: border-box;
+}
+
+.circular-option-btn span { flex: 1; }
+
+/* Icono dentro de un cuadradito redondeado */
+.circular-option-btn > i:first-child {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
 }
 
 .circular-option-btn:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
 }
 
+/* Sección en la que estás: cuadradito relleno con el color de la liga */
 .circular-option-btn.active-section {
-    background: rgba(255, 255, 255, 0.12);
-    color: var(--liga);
+    background: rgba(var(--liga-rgb), 0.16);
+    color: #fff;
     font-weight: 800;
 }
 
-.bottom-nav-bar {
-    border-color: rgba(var(--liga-rgb), 0.4);
+.circular-option-btn.active-section > i:first-child {
+    background: var(--liga);
+    color: #0f172a;
+}
+
+/* Enlace externo (federación): separado del resto y con flechita */
+.circular-option-btn--externo { margin-top: 6px; }
+
+.circular-option-btn--externo::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.externo-icono {
+    font-size: 0.7rem;
+    opacity: 0.5;
 }
 
 /* Menú 2x2 */
@@ -345,10 +364,14 @@ body {
     background: linear-gradient(90deg, var(--liga), var(--liga-claro));
 }
 
-.category-card:hover {
-    transform: translateY(-3px);
+.category-card:hover,
+.category-card:focus {
     border-color: var(--liga);
+    box-shadow: 0 0 15px rgba(var(--liga-rgb), 0.4);
+    background: rgba(var(--liga-rgb), 0.15);
 }
+
+.category-card:hover { transform: translateY(-3px); }
 
 .category-icon {
     width: 52px;
@@ -390,8 +413,9 @@ body {
 .global-preview-card {
     background: var(--card-bg);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    padding: 12px 14px;
+    border-radius: 14px;
+    padding: 14px 16px;
+    gap: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -430,7 +454,10 @@ body {
 }
 
 .gp-matchup {
-    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
     font-weight: 700;
     color: #fff;
 }
@@ -452,6 +479,7 @@ body {
     border-radius: 16px;
     padding: 16px;
     backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* Colores dinámicos por liga: todos salen de las variables --liga de arriba */
@@ -460,7 +488,6 @@ body[data-liga] .card.next-match {
     border-color: var(--liga);
     box-shadow: 0 0 20px rgba(var(--liga-rgb), 0.4);
 }
-.jornada-badge { color: var(--liga-claro); }
 .team.highlight { color: var(--liga-claro); }
 .standings-table th {
     background: rgba(var(--liga-rgb), 0.2);
@@ -482,6 +509,7 @@ body[data-liga] .card.next-match {
 }
 
 .jornada-badge {
+    color: var(--liga-claro);
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -495,8 +523,6 @@ body[data-liga] .card.next-match {
     text-transform: uppercase;
 }
 
-.status-victoria { background: var(--win-bg); color: var(--win-glow); border: 1px solid var(--win-glow); }
-.status-derrota { background: rgba(239, 68, 68, 0.15); color: var(--loss-glow); border: 1px solid var(--loss-glow); }
 .status-pendiente { background: var(--pending-bg); color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.1); }
 
 .match-info {
@@ -587,7 +613,8 @@ body[data-liga] .card.next-match {
 .calendar-btn {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-main);
+    color: var(--liga-claro);
+    border-color: rgba(var(--liga-rgb), 0.3);
     text-decoration: none;
     font-size: 0.8rem;
     font-weight: 700;
@@ -624,13 +651,7 @@ body[data-liga] .card.next-match {
     color: var(--liga-claro);
 }
 
-/* Botones de las tarjetas: el calendario con borde y texto de la liga,
-   Maps relleno con el color de la liga y texto oscuro (mejor contraste) */
-.calendar-btn {
-    color: var(--liga-claro);
-    border-color: rgba(var(--liga-rgb), 0.3);
-}
-
+/* Maps: relleno con el color de la liga y texto oscuro (mejor contraste) */
 .calendar-btn.maps-btn {
     background: var(--liga);
     border-color: var(--liga);
@@ -639,14 +660,6 @@ body[data-liga] .card.next-match {
 
 .calendar-btn.maps-btn:hover {
     background: var(--liga-claro);
-}
-
-.maps-btn {
-    text-decoration: none;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 6px;
 }
 
 /* Estilos de la Tabla de Clasificación */
@@ -669,7 +682,7 @@ body[data-liga] .card.next-match {
 }
 
 .standings-table th {
-    padding: 10px 6px;
+    padding: 11px 5px;
     font-weight: 800;
     text-transform: uppercase;
 }
@@ -679,8 +692,13 @@ body[data-liga] .card.next-match {
     text-align: left;
 }
 
+/* Los nombres largos de equipo bajan de línea en vez de empujar la tabla fuera de la pantalla */
+.standings-table td:nth-child(2) {
+    white-space: normal;
+}
+
 .standings-table td {
-    padding: 9px 6px;
+    padding: 11px 5px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     color: var(--text-muted);
 }
@@ -703,14 +721,6 @@ body[data-liga] .card.next-match {
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
-}
-
-/* Tarjetas de categoría de la portada: al pasar el ratón o enfocar, brillan con SU color */
-.category-card:hover,
-.category-card:focus {
-    border-color: var(--liga);
-    box-shadow: 0 0 15px rgba(var(--liga-rgb), 0.4);
-    background: rgba(var(--liga-rgb), 0.15);
 }
 
 /* Insignia "Finalizado" con el color de la liga */
@@ -736,19 +746,6 @@ body[data-liga] .card.next-match {
 }
 
 /* Tarjetas de próximos encuentros: fecha como dato principal */
-.global-preview-card {
-    padding: 14px 16px;
-    border-radius: 14px;
-    gap: 12px;
-}
-
-.gp-matchup {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 0.92rem;
-}
-
 .gp-matchup i {
     color: var(--text-muted);
     font-size: 0.85rem;
@@ -786,17 +783,7 @@ body[data-liga] .card.next-match {
     opacity: 0.9;
 }
 
-/* Tarjetas de partido: algo más de profundidad */
-.card {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-}
-
 /* Tabla de clasificación: filas alternas y resalte al pasar */
-.standings-table th,
-.standings-table td {
-    padding: 11px 8px;
-}
-
 .standings-table tbody tr {
     transition: background 0.15s ease;
 }

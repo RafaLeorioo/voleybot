@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CD Biarense - Voleibol</title>
     <meta name="description" content="Partidos, clasificación y estadísticas de las categorías de voleibol del CD Biarense.">
     <meta name="theme-color" content="#0a0e17">
@@ -20,7 +20,7 @@
     <link rel="manifest" href="/site.webmanifest">
 
     <!-- Chart.js para las Gráficas de Métricas -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
     
     <!-- Archivos CSS -->
     <link rel="stylesheet" href="style.css">
@@ -39,25 +39,25 @@
     <div id="selector-screen" class="selector-screen">
         <h2 class="selector-title">Categorías</h2>
         <div class="categories-grid">
-            <div class="category-card senior" onclick="cargarCategoria('partidos.json', 'clasificacion.json', 'Voleibol Senior Masculino', 'https://fvbcv.com/exportar_competiciones.php?idens=1825', 'senior')">
+            <div class="category-card senior" onclick="cargarCategoria('senior')">
                 <div class="category-icon"><i class="fa-solid fa-user-group"></i></div>
                 <h2>Senior</h2>
                 <p>Masculino</p>
                 <span class="category-badge-action">Ver &gt;</span>
             </div>
-            <div class="category-card femenino" onclick="cargarCategoria('partidos_femenino.json', 'clasificacion_femenino.json', 'Voleibol Juvenil Femenino', 'https://fvbcv.com/exportar_competiciones.php?idens=1812', 'femenino')">
+            <div class="category-card femenino" onclick="cargarCategoria('femenino')">
                 <div class="category-icon"><i class="fa-solid fa-person-dress"></i></div>
                 <h2>Juvenil</h2>
                 <p>Femenino</p>
                 <span class="category-badge-action">Ver &gt;</span>
             </div>
-            <div class="category-card infantil" onclick="cargarCategoria('partidos_infantil.json', 'clasificacion_infantil.json', 'Voleibol Infantil Femenino', 'https://fvbcv.com/exportar_competiciones.php?idens=1850', 'infantil')">
+            <div class="category-card infantil" onclick="cargarCategoria('infantil')">
                 <div class="category-icon"><i class="fa-solid fa-child"></i></div>
                 <h2>Infantil</h2>
                 <p>Femenino</p>
                 <span class="category-badge-action">Ver &gt;</span>
             </div>
-            <div class="category-card cadete" onclick="cargarCategoria('partidos_cadete.json', 'clasificacion_cadete.json', 'Voleibol Cadete Femenino', 'https://fvbcv.com/exportar_competiciones.php?idens=1801', 'cadete')">
+            <div class="category-card cadete" onclick="cargarCategoria('cadete')">
                 <div class="category-icon"><i class="fa-solid fa-medal"></i></div>
                 <h2>Cadete</h2>
                 <p>Femenino</p>
@@ -76,14 +76,12 @@
     <div id="clasificacion-container" class="container" style="display: none;"></div>
     <div id="metrics-container" class="container" style="display: none;"></div>
 
-    <!-- Barra de Navegación Inferior con Menú Circular Flotante -->
-    <nav id="bottom-nav-bar" class="bottom-nav-bar" style="display: none;">
-        <!-- Botón de Retroceso (Flecha Izquierda) -->
-        <button class="nav-back-btn" onclick="volverAlSelector()" title="Volver a Categorías">
+    <!-- Barra inferior flotante: volver + menú de secciones -->
+    <nav id="bottom-nav-bar" class="bottom-nav-bar" style="display: none;" aria-label="Navegación de la liga">
+        <button class="nav-back-btn" onclick="volverAlSelector()" title="Volver a Categorías" aria-label="Volver a Categorías">
             <i class="fa-solid fa-arrow-left"></i>
         </button>
 
-        <!-- Contenedor del Menú Circular Flotante -->
         <div class="circular-menu-wrapper" id="circularMenuWrapper">
             <div class="circular-options-container" id="circularOptions">
                 <button class="circular-option-btn" data-section="partidos" onclick="seleccionarOpcionMenu('partidos')">
@@ -98,16 +96,14 @@
                     <i class="fa-solid fa-chart-pie"></i>
                     <span>Stats</span>
                 </button>
-                <a id="fvbcv-link" href="#" target="_blank" class="circular-option-btn" data-section="fvbcv" onclick="cerrarMenuCircular()">
+                <a id="fvbcv-link" href="#" target="_blank" rel="noopener" class="circular-option-btn circular-option-btn--externo" data-section="fvbcv" onclick="cerrarMenuCircular()">
                     <i class="fa-solid fa-globe"></i>
                     <span>FVBcv</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square externo-icono"></i>
                 </a>
-                
-                <!-- Puente invisible para mantener el hover del ratón en PC -->
-                <div class="menu-bridge"></div>
             </div>
-            
-            <button class="menu-main-toggle-btn" id="menuToggleBtn">
+
+            <button class="menu-main-toggle-btn" id="menuToggleBtn" aria-haspopup="true" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
                 <span>Menú</span>
             </button>
