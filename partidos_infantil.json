@@ -72,10 +72,10 @@
         "local": "CD SALESIANOS ALICANTE",
         "visitante": "CD BIARENSE",
         "ubicacion": "COL. SALESIANOS DON BOSCO (ALICANTE)",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "3-0",
+        "parciales": "25-18/25-8/25-14",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 10",
