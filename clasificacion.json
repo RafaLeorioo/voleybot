@@ -1,6 +1,20 @@
 [
     {
         "posicion": "1",
+        "equipo": "GRUPO NEXUS GUARDAMAR",
+        "pj": "10",
+        "pg3": "8",
+        "pg2": "1",
+        "pp1": "0",
+        "pp0": "1",
+        "sf": "28",
+        "sc": "6",
+        "pf": "819",
+        "pc": "630",
+        "ptos": "26"
+    },
+    {
+        "posicion": "2",
         "equipo": "JMAS FABRAQUER",
         "pj": "8",
         "pg3": "8",
@@ -14,32 +28,18 @@
         "ptos": "24"
     },
     {
-        "posicion": "2",
-        "equipo": "GRUPO NEXUS GUARDAMAR",
-        "pj": "9",
-        "pg3": "7",
-        "pg2": "1",
-        "pp1": "0",
-        "pp0": "1",
-        "sf": "25",
-        "sc": "6",
-        "pf": "743",
-        "pc": "570",
-        "ptos": "23"
-    },
-    {
         "posicion": "3",
         "equipo": "CV LUCENTUM",
-        "pj": "9",
-        "pg3": "6",
+        "pj": "10",
+        "pg3": "7",
         "pg2": "0",
         "pp1": "1",
         "pp0": "2",
-        "sf": "21",
+        "sf": "24",
         "sc": "12",
-        "pf": "760",
-        "pc": "671",
-        "ptos": "19"
+        "pf": "835",
+        "pc": "713",
+        "ptos": "22"
     },
     {
         "posicion": "4",
@@ -57,6 +57,20 @@
     },
     {
         "posicion": "5",
+        "equipo": "C. SUNRISE TORREVIEJA",
+        "pj": "9",
+        "pg3": "4",
+        "pg2": "1",
+        "pp1": "1",
+        "pp0": "3",
+        "sf": "20",
+        "sc": "15",
+        "pf": "763",
+        "pc": "717",
+        "ptos": "15"
+    },
+    {
+        "posicion": "6",
         "equipo": "VOLEIBOL VINALOPÓ AZUL",
         "pj": "6",
         "pg3": "4",
@@ -70,7 +84,7 @@
         "ptos": "13"
     },
     {
-        "posicion": "6",
+        "posicion": "7",
         "equipo": "POLANENS SANTA POLA",
         "pj": "7",
         "pg3": "4",
@@ -84,31 +98,17 @@
         "ptos": "12"
     },
     {
-        "posicion": "7",
-        "equipo": "C. SUNRISE TORREVIEJA",
-        "pj": "8",
-        "pg3": "3",
-        "pg2": "1",
-        "pp1": "1",
-        "pp0": "3",
-        "sf": "17",
-        "sc": "15",
-        "pf": "688",
-        "pc": "680",
-        "ptos": "12"
-    },
-    {
         "posicion": "8",
         "equipo": "CV CREVILLENT",
-        "pj": "8",
+        "pj": "9",
         "pg3": "4",
         "pg2": "0",
         "pp1": "0",
-        "pp0": "4",
+        "pp0": "5",
         "sf": "14",
-        "sc": "13",
-        "pf": "625",
-        "pc": "586",
+        "sc": "16",
+        "pf": "685",
+        "pc": "662",
         "ptos": "12"
     },
     {
@@ -142,15 +142,15 @@
     {
         "posicion": "11",
         "equipo": "ATLÉTICO SALESIANO ALCOY",
-        "pj": "9",
+        "pj": "10",
         "pg3": "0",
         "pg2": "1",
         "pp1": "0",
-        "pp0": "8",
+        "pp0": "9",
         "sf": "3",
-        "sc": "26",
-        "pf": "507",
-        "pc": "707",
+        "sc": "29",
+        "pf": "549",
+        "pc": "782",
         "ptos": "2"
     },
     {
@@ -170,15 +170,15 @@
     {
         "posicion": "13",
         "equipo": "CV LUCENTUM - B",
-        "pj": "8",
+        "pj": "9",
         "pg3": "0",
         "pg2": "0",
         "pp1": "0",
-        "pp0": "8",
+        "pp0": "9",
         "sf": "0",
-        "sc": "24",
-        "pf": "244",
-        "pc": "600",
+        "sc": "27",
+        "pf": "281",
+        "pc": "675",
         "ptos": "0"
     }
 ]
