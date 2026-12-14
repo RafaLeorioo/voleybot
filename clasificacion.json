@@ -85,6 +85,20 @@
     },
     {
         "posicion": "7",
+        "equipo": "CV SAN VICENTE ESPARTANOS",
+        "pj": "8",
+        "pg3": "4",
+        "pg2": "1",
+        "pp1": "0",
+        "pp0": "3",
+        "sf": "16",
+        "sc": "12",
+        "pf": "624",
+        "pc": "596",
+        "ptos": "14"
+    },
+    {
+        "posicion": "8",
         "equipo": "POLANENS SANTA POLA",
         "pj": "7",
         "pg3": "4",
@@ -98,7 +112,7 @@
         "ptos": "12"
     },
     {
-        "posicion": "8",
+        "posicion": "9",
         "equipo": "CV CREVILLENT",
         "pj": "9",
         "pg3": "4",
@@ -112,31 +126,17 @@
         "ptos": "12"
     },
     {
-        "posicion": "9",
-        "equipo": "CV SAN VICENTE ESPARTANOS",
-        "pj": "7",
-        "pg3": "3",
-        "pg2": "1",
-        "pp1": "0",
-        "pp0": "3",
-        "sf": "13",
-        "sc": "12",
-        "pf": "549",
-        "pc": "542",
-        "ptos": "11"
-    },
-    {
         "posicion": "10",
         "equipo": "CV ELCHE",
-        "pj": "8",
+        "pj": "9",
         "pg3": "3",
         "pg2": "0",
         "pp1": "1",
-        "pp0": "4",
+        "pp0": "5",
         "sf": "13",
-        "sc": "16",
-        "pf": "625",
-        "pc": "608",
+        "sc": "19",
+        "pf": "679",
+        "pc": "683",
         "ptos": "10"
     },
     {
