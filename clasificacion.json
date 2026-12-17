@@ -43,6 +43,20 @@
     },
     {
         "posicion": "4",
+        "equipo": "VOLEIBOL VINALOPÓ AZUL",
+        "pj": "8",
+        "pg3": "5",
+        "pg2": "1",
+        "pp1": "1",
+        "pp0": "1",
+        "sf": "21",
+        "sc": "10",
+        "pf": "710",
+        "pc": "615",
+        "ptos": "18"
+    },
+    {
+        "posicion": "5",
         "equipo": "CD BIARENSE",
         "pj": "8",
         "pg3": "5",
@@ -54,20 +68,6 @@
         "pf": "634",
         "pc": "516",
         "ptos": "17"
-    },
-    {
-        "posicion": "5",
-        "equipo": "VOLEIBOL VINALOPÓ AZUL",
-        "pj": "7",
-        "pg3": "5",
-        "pg2": "0",
-        "pp1": "1",
-        "pp0": "1",
-        "sf": "18",
-        "sc": "8",
-        "pf": "596",
-        "pc": "506",
-        "ptos": "16"
     },
     {
         "posicion": "6",
@@ -86,16 +86,16 @@
     {
         "posicion": "7",
         "equipo": "CV SAN VICENTE ESPARTANOS",
-        "pj": "8",
+        "pj": "9",
         "pg3": "4",
         "pg2": "1",
-        "pp1": "0",
+        "pp1": "1",
         "pp0": "3",
-        "sf": "16",
-        "sc": "12",
-        "pf": "624",
-        "pc": "596",
-        "ptos": "14"
+        "sf": "18",
+        "sc": "15",
+        "pf": "733",
+        "pc": "710",
+        "ptos": "15"
     },
     {
         "posicion": "8",
