@@ -57,6 +57,20 @@
     },
     {
         "posicion": "5",
+        "equipo": "CV SAN VICENTE ESPARTANOS",
+        "pj": "10",
+        "pg3": "5",
+        "pg2": "1",
+        "pp1": "1",
+        "pp0": "3",
+        "sf": "21",
+        "sc": "15",
+        "pf": "808",
+        "pc": "747",
+        "ptos": "18"
+    },
+    {
+        "posicion": "6",
         "equipo": "CD BIARENSE",
         "pj": "8",
         "pg3": "5",
@@ -70,7 +84,7 @@
         "ptos": "17"
     },
     {
-        "posicion": "6",
+        "posicion": "7",
         "equipo": "C. SUNRISE TORREVIEJA",
         "pj": "9",
         "pg3": "4",
@@ -81,20 +95,6 @@
         "sc": "15",
         "pf": "763",
         "pc": "717",
-        "ptos": "15"
-    },
-    {
-        "posicion": "7",
-        "equipo": "CV SAN VICENTE ESPARTANOS",
-        "pj": "9",
-        "pg3": "4",
-        "pg2": "1",
-        "pp1": "1",
-        "pp0": "3",
-        "sf": "18",
-        "sc": "15",
-        "pf": "733",
-        "pc": "710",
         "ptos": "15"
     },
     {
@@ -170,15 +170,15 @@
     {
         "posicion": "13",
         "equipo": "CV LUCENTUM - B",
-        "pj": "9",
+        "pj": "10",
         "pg3": "0",
         "pg2": "0",
         "pp1": "0",
-        "pp0": "9",
+        "pp0": "10",
         "sf": "0",
-        "sc": "27",
-        "pf": "281",
-        "pc": "675",
+        "sc": "30",
+        "pf": "318",
+        "pc": "750",
         "ptos": "0"
     }
 ]
