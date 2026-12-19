@@ -85,10 +85,10 @@
         "local": "CV VILLENA LILLO ARTESANO",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB.MUN. VILLENA",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "1-3",
+        "parciales": "8-25/21-25/25-18/13-25",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 11",
