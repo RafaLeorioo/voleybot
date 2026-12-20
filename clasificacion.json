@@ -57,6 +57,20 @@
     },
     {
         "posicion": "5",
+        "equipo": "CV SAN VICENTE ESPARTANOS",
+        "pj": "11",
+        "pg3": "6",
+        "pg2": "1",
+        "pp1": "1",
+        "pp0": "3",
+        "sf": "24",
+        "sc": "16",
+        "pf": "901",
+        "pc": "838",
+        "ptos": "21"
+    },
+    {
+        "posicion": "6",
         "equipo": "CD BIARENSE",
         "pj": "9",
         "pg3": "6",
@@ -70,31 +84,17 @@
         "ptos": "20"
     },
     {
-        "posicion": "6",
-        "equipo": "CV SAN VICENTE ESPARTANOS",
-        "pj": "10",
-        "pg3": "5",
-        "pg2": "1",
-        "pp1": "1",
-        "pp0": "3",
-        "sf": "21",
-        "sc": "15",
-        "pf": "808",
-        "pc": "747",
-        "ptos": "18"
-    },
-    {
         "posicion": "7",
         "equipo": "C. SUNRISE TORREVIEJA",
-        "pj": "9",
+        "pj": "10",
         "pg3": "4",
         "pg2": "1",
         "pp1": "1",
-        "pp0": "3",
-        "sf": "20",
-        "sc": "15",
-        "pf": "763",
-        "pc": "717",
+        "pp0": "4",
+        "sf": "21",
+        "sc": "18",
+        "pf": "854",
+        "pc": "810",
         "ptos": "15"
     },
     {
