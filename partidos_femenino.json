@@ -59,10 +59,10 @@
         "local": "CV VILLENA VIBUS MONTESCAR",
         "visitante": "CD BIARENSE",
         "ubicacion": "PAB.MUN. VILLENA",
-        "resultado": "VS",
-        "parciales": "",
-        "jugado": false,
-        "estado": "Pendiente"
+        "resultado": "3-0",
+        "parciales": "25-10/25-17/25-11",
+        "jugado": true,
+        "estado": "Finalizado"
     },
     {
         "jornada": "Jornada 6",
